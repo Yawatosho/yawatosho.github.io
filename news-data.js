@@ -8,7 +8,7 @@ window.NEWS_ITEMS = [
     title: "本ならべパズル「BibLib（びぶりぶ）」をスマホ対応しました",
     detail: "本並べパズルゲーム「BibLib（びぶりぶ）」をスマホの縦画面プレイに対応させました。ぜひ遊んでみてください。",
     url: "https://yawatosho.github.io/biblib/",
-    image: "./assets/news/ndc_update.webp",
+    image: "./assets/news/biblib_smartphone.webp",
     imageAlt: "びぶりぶスマホ対応"
   },
   {

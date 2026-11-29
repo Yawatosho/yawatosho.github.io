@@ -1,6 +1,16 @@
 // お知らせを追加するときは、この配列の先頭に新しい項目を追加してください。
 // date は YYYY-MM-DD、image は assets/news/ 内の画像パスを指定します。
 window.NEWS_ITEMS = [
+
+  {
+    id: "20261128-biblib",
+    date: "2026-11-28",
+    title: "本ならべパズル「BibLib（びぶりぶ）」をスマホ対応しました",
+    detail: "本並べパズルゲーム「BibLib（びぶりぶ）」をスマホの縦画面プレイに対応させました。ぜひ遊んでみてください。",
+    url: "https://yawatosho.github.io/biblib/",
+    image: "./assets/news/ndc_update.webp",
+    imageAlt: "びぶりぶスマホ対応"
+  },
   {
     id: "20261125-ndccolab",
     date: "2026-11-25",

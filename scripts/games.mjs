@@ -23,7 +23,7 @@ export const games = [
     shots: [['rush','カウンターの列と職員を見渡せるプレイ画面']], next: ['library-management-sim','reference']
   },
   {
-    id: 'librarian-type', title: 'あなたはどの図書館員タイプ？', genre: 'タイプ診断', tags: ['診断・ほか','はじめて'],
+    id: 'librarian-type', title: 'あなたはどの図書館員タイプ？', genre: 'タイプ診断', tags: ['診断・推理','はじめて'],
     pitch: '12の質問でわかる、あなたの個性。',
     text: '直感で選んでいくと、16種類の図書館員のうち、あなたにぴったりのタイプが判明。友達との相性もチェックできる。',
     tip: '診断は2〜3分。図書館の知識は必要なし。結果に納得したらシールボードをのぞいて、ほかの人の反応も見てみよう。',
@@ -41,10 +41,10 @@ export const games = [
     pitch: 'この10冊、何手で並べられる？',
     text: '動かせるのは1冊か、隣り合う2冊。背表紙の番号が小さい順になるように、決められた手数で本を並べ替えよう。',
     tip: '2冊を一緒に動かすとき、左右の順番は変わらない。最後の一手でどこを埋めるか、ゴールから逆算してみよう。通常の問題集は全360問。',
-    next: ['biblib','order']
+    next: ['biblib','lily']
   },
   {
-    id: 'reference', title: 'ほんとの質問', full: 'THE REFERENCE INTERVIEW GAME｜ほんとの質問', genre: '会話ミステリー', tags: ['診断・ほか','はじめて'],
+    id: 'reference', title: 'ほんとの質問', full: 'THE REFERENCE INTERVIEW GAME｜ほんとの質問', genre: '会話ミステリー', tags: ['診断・推理','はじめて'],
     pitch: 'その人が、本当に探しているものは？',
     text: 'カウンターで始まる小さな謎解き。相談者との会話から手がかりを拾って、言葉の奥に隠れた「ほんとの質問」を見つけよう。',
     tip: 'どんな本かを尋ねる前に、何のために使うのかを聞いてみよう。レファレンス・インタビューで100点を取ると、その相談者の後日談も読める。',
@@ -54,7 +54,7 @@ export const games = [
     id: 'lily', title: 'ひよっこ司書の本棚レスキューミッション', genre: 'まちがい探し', tags: ['パズル'],
     pitch: '棚にまぎれた、まいごの一冊を探せ！',
     text: 'リリーと一緒に本棚を救おう。並び順がおかしい本を見つけるか、バラバラの棚を自分で並べ直すか、ふたつのミッションが待っている。',
-    tip: '目印は背表紙に付いたラベル。すぐ隣の本と見比べながら、番号の流れが途切れるところを探そう。', next: ['biblib','missorder']
+    tip: '目印は背表紙に付いたラベル。すぐ隣の本と見比べながら、番号の流れが途切れるところを探そう。', next: ['biblib','tsume']
   },
   {
     id: 'library-management-sim', title: 'University Library Maker', genre: '経営シミュレーション', tags: ['シミュレーション'],
@@ -73,7 +73,11 @@ export const games = [
     pitch: '「猫の本」は何番の棚にある？',
     text: '本のテーマを番号で表す日本十進分類法（NDC）を、司書さんと少しずつ攻略。講座でつかんだコツをクイズで試そう。',
     tip: '数字が苦手でも、最初は大きな10のグループから。気になるテーマを見つけたら、トレーニングでおさらいしよう。', shots: [['guide','司書さんによるNDC講座']], next: ['ndc','karuta2']
-  },
+  }
+]
+
+// ブログ版は既存の紹介URLからのみアクセスできるようにする。
+export const legacy = [
   {
     id: 'order', blog: 'order', title: 'The Order of Books', genre: 'タイムアタック', tags: ['パズル'],
     pitch: '乱れた書架に、秩序を取り戻せ。',
@@ -84,13 +88,13 @@ export const games = [
     id: 'missorder', blog: 'missorder', title: 'まいご本を救え！', full: 'まいご本を救え！ひよっこ司書の本棚レスキューミッション', genre: 'まちがい探し', tags: ['パズル'],
     pitch: '一冊だけ、帰る場所が違う。',
     text: 'ずらりと並んだ請求記号の中に、順番を間違えた本がある。視線を走らせ、素早く探し当てよう。',
-    tip: '本棚レスキューの原点。並べ替えにも挑戦したくなったら、リリーと遊べる続編へ。', next: ['lily','order']
+    tip: '本棚レスキューの原点。並べ替えにも挑戦したくなったら、リリーと遊べる続編へ。', next: ['lily','tsume']
   },
   {
     id: '100masu', blog: '100masu', title: '100マスNDC', genre: 'タイムアタック', tags: ['クイズ'],
     pitch: '分類表を、まるごと頭から引き出そう。',
     text: '百の位と十の位が交わるマスに、ぴったりの分類を答えよう。100マスすべてを埋めるまでの時間と正確さが勝負。',
-    tip: '最後の判定でタイムが補正される。焦らず確実に埋めて、間違えたところはトレーニングで復習しよう。', next: ['ndc-training','karuta2']
+    tip: '最後の判定でタイムが補正される。焦らず確実に埋めて、間違えたところはトレーニングで復習しよう。', next: ['study','karuta2']
   },
   {
     id: 'karuta-classic', blog: 'karuta', title: '日本十進分類カルタ', genre: '早取りカルタ', tags: ['クイズ','対戦'],
@@ -102,13 +106,13 @@ export const games = [
     id: 'ndc-academy', blog: 'ndc_academy', title: 'NDC Academy', genre: '10問クイズ', tags: ['クイズ'],
     pitch: '1問10秒。10問連続で正解できる？',
     text: '番号からテーマを当てるか、テーマから番号を当てるか。得意な方向を選んで日本十進分類の実力を試そう。',
-    tip: '一度クリアしたら、次は逆方向で。同じ組み合わせでも、出題の向きが変わると意外な難問に。', next: ['ndc-training','ndc']
+    tip: '一度クリアしたら、次は逆方向で。同じ組み合わせでも、出題の向きが変わると意外な難問に。', next: ['study','ndc']
   },
   {
     id: 'ndc-training', blog: 'ndc_academy_toremo', title: 'NDC Academy for Training', genre: '反復クイズ', tags: ['クイズ'],
     pitch: '苦手な数字だけ、集中特訓。',
     text: '覚えたい分類に絞って何度でも挑める、NDC Academyの練習版。よく迷う番号を得意分野に変えよう。',
-    tip: '好きな分野から始めて範囲を広げよう。覚えたら、時間制限のある全10問にチャレンジ。', next: ['ndc-academy','100masu']
+    tip: '好きな分野から始めて範囲を広げよう。覚えたら、時間制限のあるクイズにチャレンジ。', next: ['study','ndc']
   },
   {
     id: 'stewardship-wheel', blog: 'oaweek2025', title: 'Stewardship Wheel', genre: 'ルーレット', tags: ['診断・ほか','はじめて'],

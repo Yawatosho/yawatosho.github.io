@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { games, featured } from './games.mjs'
+import { games, legacy, featured } from './games.mjs'
 
 const text = file => readFileSync(file, 'utf8')
 const base = 'https://yawatosho.github.io'
@@ -10,17 +10,24 @@ const site = text('sitemap.xml')
 const home = text('index.html')
 const catalog = JSON.parse(home.match(/id="catalog">(.+?)<\/script>/)[1])
 const paths = ['/', '/news.html', ...catalog.map(g => g.page)]
+const archived = new Map(legacy.map(g=>['/games/'+g.id+'/', g]))
 assert.equal(catalog.length, games.length)
 assert.equal(new Set(catalog.map(g=>g.url)).size, games.length)
 assert.equal(new Set(featured).size, featured.length)
-for (const path of paths) {
+for (const path of [...paths,...archived.keys()]) {
   const file = '.' + path + (path.endsWith('/') ? 'index.html' : '')
   const html = text(file)
-  assert(site.includes('<loc>'+base+path+'</loc>'), path)
+  const old = archived.get(path)
+  assert.equal(site.includes('<loc>'+base+path+'</loc>'), !old, path)
+  assert.equal(html.includes('content="noindex"'), Boolean(old), path)
+  assert.deepEqual(JSON.parse(html.match(/id="catalog">(.+?)<\/script>/)[1]),catalog)
+  for(const url of archived.keys()) assert(!html.includes('href="'+url+'"'),path)
+  if(old) assert(html.includes('href="https://yawatosho.hateblo.jp/'+old.blog+'"'),path)
   assert(html.includes('rel="canonical" href="'+base+path+'"'), path)
   assert.equal(html.match(/<h1\b/g)?.length, 1, path)
   const schema = JSON.parse(html.match(/type="application\/ld\+json">(.+?)<\/script>/)[1])
   assert.equal(schema.url, base+path)
+  if(path==='/') assert.deepEqual(schema.mainEntity.itemListElement.map(item=>item.url),catalog.map(g=>base+g.page))
   const og = html.match(/property="og:image" content="(.+?)"/)[1]
   assert(og.startsWith(base+'/assets/') && existsSync('.'+new URL(og).pathname), og)
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
@@ -42,10 +49,10 @@ for (const path of paths) {
 for (const g of catalog) {
   const source=games.find(s=>s.id===g.id)
   assert.equal(source.title,g.title)
-  assert.equal(g.url,source.blog?'https://yawatosho.hateblo.jp/'+source.blog:base+'/'+(source.path||source.id)+'/')
+  assert.equal(g.url,base+'/'+(source.path||source.id)+'/')
   assert(home.includes('href="'+g.page+'"') && home.includes('href="'+g.url+'"'), g.id)
   assert(g.next.length>=2 && !g.next.includes(g.id) && new Set(g.next).size===g.next.length)
-  if (!source.blog) assert(site.includes('<loc>'+g.url+'</loc>'))
+  assert(site.includes('<loc>'+g.url+'</loc>'))
   if (g.video) for(const ext of ['mp4','vtt']) assert(existsSync('assets/media/'+g.id+'.'+ext))
 }
 const daily = JSON.parse(text('assets/daily.json'))
@@ -53,4 +60,4 @@ for (const [moves,books] of daily.puzzles){
   assert(moves>0 && /^\d{30}$/.test(books) && new Set(books.match(/.../g)).size===10)
 }
 const end=new Date(Date.parse(daily.start)+(daily.puzzles.length-1)*86400000).toISOString().slice(0,10)
-console.log('OK · '+paths.length+' pages · '+games.length+' game URLs · '+daily.puzzles.length+' daily layouts through '+end)
+console.log('OK · '+paths.length+' pages · '+games.length+' game URLs · '+archived.size+' unlisted pages · '+daily.puzzles.length+' daily layouts through '+end)

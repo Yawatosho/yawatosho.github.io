@@ -1,6 +1,6 @@
 import {mkdirSync, writeFileSync, existsSync, readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {games,featured} from './games.mjs'
+import {games,legacy,featured} from './games.mjs'
 import {icons,icon as i} from './icons.mjs'
 globalThis.window = {}
 await import('../news-data.js')
@@ -25,11 +25,15 @@ const head = `<header><div class="wrap top">${brand}
 const footer = `<footer><div class="wrap">${brand}<a href="https://yawatosho.hateblo.jp/" target="_blank" rel="noopener">やわらか図書館学 ${i('up')}</a><small>© YAWATOSHO GAMES</small></div></footer>
 <dialog aria-labelledby="dialog-title"><button class="round close" aria-label="閉じる">${i('close')}</button><div id="panel"></div></dialog>
 <div id="toast" role="status"></div>`
-for(const g of games){
+const profiles=[...games,...legacy]
+const legacyIds=new Set(legacy.map(g=>g.id))
+if(new Set(profiles.map(g=>g.id)).size!==profiles.length)throw Error('Duplicate game ID')
+for(const g of profiles){
+ if(Boolean(g.blog)!==legacyIds.has(g.id))throw Error('Check legacy status: '+g.id)
  g.url=g.blog ? 'https://yawatosho.hateblo.jp/'+g.blog : base+'/'+(g.path||g.id)+'/'
  g.page='/games/'+g.id+'/'
  g.cover='/assets/covers/'+g.id
- if(!/^[a-z0-9-]+$/.test(g.id)||get(g.id)!==g||g.next.some(id=>!get(id)))throw Error(g.id)
+ if(!/^[a-z0-9-]+$/.test(g.id)||g.next.some(id=>!get(id)))throw Error(g.id)
  for(const ext of ['.webp','.jpg'])if(!existsSync('.'+g.cover+ext))throw Error(g.id+ext)
 }
 const catalog=games.map(({id,title,full,genre,tags,url,page,cover,pitch,analyticsId,next,video})=>({id,title,full,genre,tags,url,page,cover,pitch,analyticsId,next,video}))
@@ -41,7 +45,7 @@ function page(path,title,desc,content,schema,image='/assets/portal.jpg',id=''){
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${url}">
+<link rel="canonical" href="${url}">${legacyIds.has(id)?'\n<meta name="robots" content="noindex">':''}
 <meta name="theme-color" content="#111113">
 <meta property="og:site_name" content="YAWATOSHO GAMES">
 <meta property="og:type" content="website">
@@ -76,7 +80,7 @@ function card(g,source='collection'){
  return `<article class="card" data-game="${g.id}">
 <a class="cover" href="${g.page}" data-detail="${source}" aria-label="${g.title}の紹介"><img src="${g.cover}.webp" alt="" width="672" height="378" loading="lazy"></a>
 ${save(g)}
-<div class="info"><div><small>${g.genre}${g.blog?' · ブログ版':''}</small><h3><a href="${g.page}" data-detail="${source}">${g.title}</a></h3></div>
+<div class="info"><div><small>${g.genre}</small><h3><a href="${g.page}" data-detail="${source}">${g.title}</a></h3></div>
 <a class="round quick" href="${g.url}" data-play="${g.id}" data-source="${source}" aria-label="${g.title}を遊ぶ">${i('play')}</a></div>
 <p>${g.pitch}</p></article>`
 }
@@ -133,7 +137,7 @@ const back=`<a class="textlink back" href="/#games">${i('left')}ゲーム一覧�
 page('/news.html','お知らせ｜YAWATOSHO GAMES','新作の公開、アップデート、追加ステージやイベントなど、ゲームの最新情報をお届けします。',
  `<section class="wrap block archive">${back}<h1 class="heading"><span>NEWS</span>お知らせ</h1>${updates(news)}</section>`,{'@type':'CollectionPage',name:'お知らせ'})
 
-for(const g of games){
+for(const g of profiles){
  mkdirSync('.'+g.page,{recursive:true})
  const shots=g.shots||[]
  const content=`<div class="wrap detail">
@@ -141,10 +145,12 @@ ${back}
 <article class="profile">
 <div class="poster"><img src="${g.cover}.webp" alt="${g.title}のキービジュアル" width="672" height="378">
 ${g.video?`<button data-video="${g.id}">${i('film')} トレーラーを見る（${g.video}）</button>`:''}</div>
-<div class="bio"><div class="label">${g.genre}${g.blog?' ／ やわらか図書館学で遊べます':''}</div>
+<div class="bio"><div class="label">${g.genre}${g.blog?' ／ ブログ版（旧作）':''}</div>
 <h1>${g.full||g.title}</h1>
 <p class="pitch">${g.pitch}</p><p>${g.text}</p>
-<div class="actions">${play(g,'detail')}${save(g)}<button class="round" data-share aria-label="このゲームをシェア">${i('share')}</button></div>
+<div class="actions">${g.blog
+  ? `<a class="btn play" href="${g.url}">${i('play')}ブログで遊ぶ</a>`
+  : `${play(g,'detail')}${save(g)}<button class="round" data-share aria-label="このゲームをシェア">${i('share')}</button>`}</div>
 ${g.id==='tsume'?`<a href="${g.url}#/daily" data-play="tsume" data-source="daily" class="textlink">${i('cal')} 今日の一問に挑戦</a>`:''}</div>
 </article>
 <div class="tip"><h2>${i('bolt')}遊び方のヒント</h2><p>${g.tip}</p></div>
@@ -155,6 +161,6 @@ ${shots.length?`<div class="shots">${shots.map(([src,alt])=>`<button data-shot a
  {'@type':'VideoGame',name:g.full||g.title,genre:g.genre,description:g.text,image:base+g.cover+'.jpg',gamePlatform:'Web Browser',isAccessibleForFree:true,potentialAction:{'@type':'PlayAction',target:g.url}},g.cover+'.jpg',g.id)
 }
 writeFileSync('games/index.html','<!doctype html><html lang="ja"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/#games"><link rel="canonical" href="'+base+'/"><title>ゲーム一覧</title><a href="/#games">ゲーム一覧</a></html>\n')
-const urls=[base+'/',base+'/news.html',...games.map(g=>base+g.page),...games.filter(g=>!g.blog).map(g=>g.url)]
+const urls=[base+'/',base+'/news.html',...games.map(g=>base+g.page),...games.map(g=>g.url)]
 writeFileSync('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+url+'</loc></url>').join('\n')+'\n</urlset>\n')
 console.log(games.length+' games / '+news.length+' news')

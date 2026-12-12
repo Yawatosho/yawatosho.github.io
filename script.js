@@ -111,7 +111,7 @@ function search(){
 let saved=new Set(read('saved',[]))
 function refreshSaved(){
   all('[data-save]').forEach(btn=>btn.setAttribute('aria-pressed',saved.has(btn.dataset.save)))
-  $('[data-panel="saved"]').classList.toggle('has-saved',saved.size>0)
+  $('[data-panel="saved"]').classList.toggle('has-saved',games.some(g=>saved.has(g.id)))
 }
 function toggleSaved(g){
   if(saved.has(g.id)) saved.delete(g.id)
@@ -127,7 +127,7 @@ function favorites(){
 }
 let bag=[]
 function randomPick(){
-  if(!bag.length)bag=games.filter(g=>!g.url.includes('hateblo')&&g!==current)
+  if(!bag.length)bag=games.filter(g=>g!==current)
   const g=bag.splice(Math.floor(Math.random()*bag.length),1)[0]
   show('おまかせで選んだゲーム',`<a href="${g.page}" data-detail="random"><img src="${g.cover}.webp" alt=""><p><strong>${g.title}</strong> ${svg('up')}<br>${g.pitch}</p></a>
   <div class="actions">${quick(g,'surprise_me','今すぐ遊ぶ')}<button class="btn video" data-panel="random">${svg('dice')}もう一度</button></div>`)

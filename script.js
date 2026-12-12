@@ -1,318 +1,315 @@
-const games = [
-  {
-	id: "bilib",
-    title: "本ならべパズルゲーム「BibLib（びぶりぶ）」",
-    shortTitle: "BibLib（びぶりぶ）",
-    description: "0から9までの数字が書かれた本を順番に並べて消していくパズルゲームです。",
-    url: "https://yawatosho.github.io/biblib/",
-    image: "https://yawatosho.github.io/biblib/ogp.webp",
-    category: "Shelving / Puzzle",
-    year: "2026",
-    featured: true,
-    archive: false
-  },
-  {
-	id: "librarian-type",
-    title: "あなたはどの図書館員タイプ？",
-    shortTitle: "あなたはどの図書館員タイプ？",
-    description: "12の質問から、あなたの図書館員タイプを勝手に分類する診断ゲームです。",
-    url: "https://yawatosho.github.io/librarian-type/",
-    image: "https://yawatosho.github.io/librarian-type/assets/ogp.png",
-    category: "Diagnosis / Librarian",
-    year: "2026",
-    featured: true,
-    archive: false
-  },
-  {
-    id: "reference",
-    title: "THE REFERENCE INTERVIEW GAME｜ほんとの質問",
-    shortTitle: "THE REFERENCE INTERVIEW GAME",
-    description: "利用者との対話から、ほんとの質問を見つけるレファレンス・インタビューゲーム。",
-    url: "https://yawatosho.github.io/reference/",
-    image: "https://yawatosho.github.io/reference/assets/ogp/ogp.png?v=20260812-full",
-    category: "Reference / Deduction",
-    filter: "reference",
-    year: "2026",
-    featured: true,
-    archive: false
-  },
-  {
-    id: "tower",
-    title: "LIBRARY RUSH —カウンターは大忙し！—",
-    shortTitle: "LIBRARY RUSH",
-    description: "図書館の満足度を守りながら、次々に訪れる利用者に対応する待ち行列管理ゲーム。",
-    url: "https://yawatosho.github.io/tower/",
-    image: "https://yawatosho.github.io/tower/assets/ogp-library-rush-v5.png",
-    category: "Counter / Management",
-    filter: "management",
-    year: "2026",
-    archive: false
-  },
-  {
-    id: "library-management-sim",
-    title: "University Library Maker",
-    shortTitle: "University Library Maker",
-    description: "3年間で、大学に必要とされる図書館を育てる大学図書館運営シミュレーション。",
-    url: "https://yawatosho.github.io/library-management-sim/",
-    image: "https://yawatosho.github.io/library-management-sim/assets/images/ogp.png",
-    category: "University Library / Simulation",
-    filter: "management",
-    year: "2026",
-    archive: false
-  },
-  {
-    id: "karuta-heroes",
-    title: "NDC Karuta Heroes",
-    shortTitle: "NDC Karuta Heroes",
-    description: "NDCを読み解き、札を取り、強敵を倒す。対戦格闘ゲーム風のストーリー対戦カルタ。",
-    url: "https://yawatosho.github.io/karuta_heroes/",
-    image: "https://yawatosho.github.io/karuta_heroes/image/ogp.png",
-    category: "NDC / Card Battle",
-    filter: "ndc",
-    year: "2026",
-    archive: false
-  },
-  {
-    id: "lily",
-    title: "ひよっこ司書の本棚レスキューミッション",
-    shortTitle: "BOOKSHELF RESCUE",
-    description: "ひよっこ司書リリーと一緒に、本の並びや配架のミッションに挑む図書館ゲーム。",
-    url: "https://yawatosho.github.io/lily/",
-    image: "https://yawatosho.github.io/lily/assets/ogp.png",
-    category: "Shelving / Call Number",
-    filter: "shelving",
-    year: "2026",
-    archive: false
-  },
-  {
-    id: "karuta2",
-    title: "スーパー日本十進分類カルタ",
-    shortTitle: "SUPER NDC KARUTA",
-    description: "分類コードを読み解き、最速で札を取る。日本十進分類カルタのパワーアップ版。",
-    url: "https://yawatosho.github.io/karuta2/",
-    image: "https://yawatosho.github.io/karuta2/logo.png?v=2",
-    category: "NDC / Karuta",
-    filter: "ndc",
-    year: "2026",
-    archive: false
-  },
-  {
-    id: "study",
-    title: "司書さんと覚える日本十進分類",
-    shortTitle: "STUDY NDC",
-    description: "司書さんと一緒に日本十進分類を覚える、クイズ＆トレーニングゲーム。",
-    url: "https://yawatosho.github.io/study/",
-    image: "https://yawatosho.github.io/study/images/ogp.png",
-    category: "NDC / Quiz",
-    filter: "ndc",
-    year: "2026",
-    archive: false
-  },
-  {
-    id: "100masu",
-    title: "100マスNDC",
-    shortTitle: "100 NDC",
-    description: "NDCの「類」と「綱」を組み合わせた100マスを埋めて、分類知識とタイムを競うゲーム。",
-    url: "https://yawatosho.hateblo.jp/100masu",
-    image: "",
-    category: "NDC / Time Attack",
-    filter: "ndc",
-    year: "2025",
-    archive: true
-  },
-  {
-    id: "karuta-classic",
-    title: "日本十進分類カルタ",
-    shortTitle: "NDC KARUTA",
-    description: "読み上げられるNDCの番号から、対応する主題の札を素早く取るカルタゲーム。",
-    url: "https://yawatosho.hateblo.jp/karuta",
-    image: "",
-    category: "NDC / Karuta",
-    filter: "ndc",
-    year: "2025",
-    archive: true
-  },
-  {
-    id: "ndc-academy",
-    title: "NDC Academy",
-    shortTitle: "NDC ACADEMY",
-    description: "日本十進分類法を学べるクイズ。NDC→主題／主題→NDCの2方向から挑戦。",
-    url: "https://yawatosho.hateblo.jp/ndc_academy",
-    image: "",
-    category: "NDC / Quiz",
-    filter: "ndc",
-    year: "2025",
-    archive: true
-  },
-  {
-    id: "ndc-training",
-    title: "NDC Academy for Training",
-    shortTitle: "NDC TRAINING",
-    description: "類や区分を選び、繰り返し練習できるNDC Academyのトレーニング版。",
-    url: "https://yawatosho.hateblo.jp/ndc_academy_toremo",
-    image: "",
-    category: "NDC / Training",
-    filter: "ndc",
-    year: "2025",
-    archive: true
-  },
-  {
-    id: "order",
-    title: "The Order of Books",
-    shortTitle: "THE ORDER OF BOOKS",
-    description: "本を請求記号順に並べ替えるタイムアタック。書架の秩序を取り戻そう。",
-    url: "https://yawatosho.hateblo.jp/order",
-    image: "",
-    category: "Shelving / Time Attack",
-    filter: "shelving",
-    year: "2025",
-    archive: true
-  },
-  {
-    id: "missorder",
-    title: "まいご本を救え！ひよっこ司書の本棚レスキューミッション",
-    shortTitle: "MISSORDER",
-    description: "本棚から請求記号順になっていない本を見つけるタイムアタック。",
-    url: "https://yawatosho.hateblo.jp/missorder",
-    image: "",
-    category: "Shelving / Find",
-    filter: "shelving",
-    year: "2025",
-    archive: true
-  },
-  {
-    id: "stewardship-wheel",
-    title: "Stewardship Wheel｜Who owns our knowledge?",
-    shortTitle: "STEWARDSHIP WHEEL",
-    description: "Who owns our knowledge? を題材にした、ステュワードシップ・ルーレット。",
-    url: "https://yawatosho.hateblo.jp/oaweek2025",
-    image: "",
-    category: "Open Access / Roulette",
-    filter: "other",
-    year: "2025",
-    archive: true
+'use strict'
+const $ = selector => document.querySelector(selector)
+const all = selector => [...document.querySelectorAll(selector)]
+const games = JSON.parse($('#catalog').textContent)
+const find = id => games.find(g=>g.id===id)
+const current = find(document.body.dataset.id)
+const svg = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`
+const dialog = $('dialog')
+const panel = $('#panel')
+const prefix = 'yawa.v1.'
+function read(key, fallback=null) {
+  try { return JSON.parse(localStorage.getItem(prefix+key)) ?? fallback }
+  catch { return fallback }
+}
+function write(key,value) {
+  try { localStorage.setItem(prefix+key,JSON.stringify(value)); return true }
+  catch { return false }
+}
+
+// GA4 は公開ホストだけで起動。ブラウザに残す情報も作品 ID と日付に限定。
+const production = location.hostname==='yawatosho.github.io'
+const today = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10)
+function track(name,params={}) {
+  if(production) window.gtag('event',name,params)
+}
+function gameEvent(g) {
+  return {game_id:g.analyticsId||g.id,game_title:g.title}
+}
+if(production) {
+  const id='G-J6NS8CCNWN'
+  window.dataLayer = window.dataLayer || []
+  window.gtag=function(){ window.dataLayer.push(arguments) }
+  window.gtag('js',new Date())
+  window.gtag('config',id)
+  const script=document.createElement('script')
+  script.src='https://www.googletagmanager.com/gtag/js?id='+id
+  script.async=true
+  document.head.append(script)
+  const lastDay=read('day')
+  if(lastDay!==today()){
+    track('portal_visit',{visit_type:lastDay?'returning':'first_seen'})
+    write('day',today())
   }
-];
-
-const filterItems = [
-  ["all", "All"],
-  ["management", "Management"],
-  ["ndc", "NDC"],
-  ["shelving", "Shelving"],
-  ["reference", "Reference"],
-  ["other", "Other"]
-];
-
-const featuredGrid = document.querySelector("#featuredGrid");
-const gamesGrid = document.querySelector("#gamesGrid");
-const featuredTemplate = document.querySelector("#featuredTemplate");
-const gameTemplate = document.querySelector("#gameTemplate");
-const filtersEl = document.querySelector("#filters");
-const gameCount = document.querySelector("#gameCount");
-const emptyMessage = document.querySelector("#emptyMessage");
-const surpriseMe = document.querySelector("#surpriseMe");
-let activeFilter = "all";
-
-function trackGameOpen(game, source) {
-  if (typeof window.gtag !== "function") return;
-  window.gtag("event", "game_open", {
-    game_id: game.id,
-    game_title: game.title,
-    game_source: source,
-    link_url: game.url,
-    transport_type: "beacon"
-  });
+  if(current) track('view_game',gameEvent(current))
 }
 
-function bindImage(image, visual, game, fallbackSelector) {
-  const fallback = visual.querySelector(fallbackSelector);
-  if (!game.image) {
-    visual.classList.add("is-fallback");
-    return;
+let toastTimer
+function notify(text) {
+  $('#toast').textContent=text
+  clearTimeout(toastTimer)
+  toastTimer=setTimeout(()=>$('#toast').textContent='',2400)
+}
+function menu(open) {
+  $('#nav').classList.toggle('open',open)
+  $('.menu').setAttribute('aria-expanded',open)
+  $('.menu').innerHTML=svg(open?'close':'menu')
+}
+$('.menu').onclick=()=>menu(!$('#nav').classList.contains('open'))
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && $('#nav').classList.contains('open')){
+    menu(false)
+    $('.menu').focus()
   }
-  image.src = game.image;
-  image.alt = `${game.title} のキービジュアル`;
-  image.addEventListener("error", () => {
-    visual.classList.add("is-fallback");
-    if (fallback) fallback.setAttribute("aria-hidden", "false");
-  }, { once: true });
+})
+
+function show(title,body,wide=false) {
+  dialog.classList.toggle('wide',wide)
+  panel.innerHTML=`<h2 id="dialog-title">${title}</h2>${body}`
+  if(!dialog.open)dialog.showModal()
+  dialog.scrollTop=0
+}
+dialog.onclose=()=>{panel.replaceChildren()}
+$('.close').onclick=()=>dialog.close()
+dialog.onclick=e=>{
+  if(e.target!==dialog)return
+  const box=dialog.getBoundingClientRect()
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)dialog.close()
+}
+function quick(g,source,label='') {
+  return `<a href="${g.url}" class="${label?'btn play':'round quick'}" data-play="${g.id}" data-source="${source}" aria-label="${g.title}を遊ぶ">${svg('play')}${label}</a>`
+}
+function result(g,source) {
+  return `<div class="result"><a href="${g.page}" data-detail="${source}"><img src="${g.cover}.webp" alt=""><span><small>${g.genre}</small>${g.title}</span></a>${quick(g,source)}</div>`
+}
+function preview(g) {
+  const link = current?.id===g.id?'':`<a href="${g.page}" class="btn video" data-detail="trailer">ゲーム紹介</a>`
+  show(g.title+' ／ '+g.video,`<video playsinline controls preload="none" poster="${g.cover}.webp" src="/assets/media/${g.id}.mp4" aria-label="${g.title} トレーラー">
+    <track kind="captions" srclang="ja" label="日本語" src="/assets/media/${g.id}.vtt">
+  </video><div class="actions">${quick(g,'trailer','今すぐ遊ぶ')}${link}</div>`,true)
+  const video=$('video')
+  video.onended=()=>track('trailer_complete',gameEvent(g))
+  video.addEventListener('playing',()=>track('trailer_play',gameEvent(g)),{once:true})
+  video.play().catch(()=>{}) // 自動再生が制限された場合も標準の再生ボタンが利用可能
+}
+const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
+function search(){
+  show('ゲームを検索',`<input type="search" autofocus aria-label="ゲームを検索" placeholder="作品名やジャンルで検索"><div class="matches" aria-live="polite"></div>`)
+  const input=$('#panel input')
+  function update(){
+    const words=normalize(input.value).trim().split(/\s+/)
+    const hits=games.filter(g=>{
+      const info=normalize([g.full,g.title,g.genre,g.pitch,g.id,g.tags.join(' ')].join(' '))
+      return words.every(w=>info.includes(w))
+    })
+    $('.matches').innerHTML=hits.map(g=>result(g,'search')).join('')||'<p>見つかりませんでした。短い言葉でもう一度お試しください。</p>'
+  }
+  input.oninput=update
+  update()
+  input.focus()
+}
+let saved=new Set(read('saved',[]))
+function refreshSaved(){
+  all('[data-save]').forEach(btn=>btn.setAttribute('aria-pressed',saved.has(btn.dataset.save)))
+  $('[data-panel="saved"]').classList.toggle('has-saved',saved.size>0)
+}
+function toggleSaved(g){
+  if(saved.has(g.id)) saved.delete(g.id)
+  else saved.add(g.id)
+  const ok=write('saved',[...saved])
+  refreshSaved()
+  notify(ok?(saved.has(g.id)?'お気に入りに追加しました':'お気に入りから外しました'):'このブラウザでは保存できません')
+  track('favorite_change',{...gameEvent(g),action:saved.has(g.id)?'add':'remove'})
+}
+function favorites(){
+  const list=[...saved].reverse().map(find).filter(Boolean)
+  show('お気に入り',list.map(g=>result(g,'saved')).join('')||'<p>気になるゲームのハートを押すと、このブラウザに保存できます。</p><a class="btn" href="/#games" data-dismiss>ゲーム一覧へ</a>')
+}
+let bag=[]
+function randomPick(){
+  if(!bag.length)bag=games.filter(g=>!g.url.includes('hateblo')&&g!==current)
+  const g=bag.splice(Math.floor(Math.random()*bag.length),1)[0]
+  show('おまかせで選んだゲーム',`<a href="${g.page}" data-detail="random"><img src="${g.cover}.webp" alt=""><p><strong>${g.title}</strong> ${svg('up')}<br>${g.pitch}</p></a>
+  <div class="actions">${quick(g,'surprise_me','今すぐ遊ぶ')}<button class="btn video" data-panel="random">${svg('dice')}もう一度</button></div>`)
+  $('#panel button').focus({preventScroll:true})
+}
+async function share(){
+  const url=production ? $('link[rel="canonical"]').href : location.origin+location.pathname
+  const title=current?.title||'YAWATOSHO GAMES'
+  const text=(current?.pitch||'図書館は、遊び場だ。')+' '+title
+  try{
+    if(production&&navigator.share){
+      await navigator.share({url,title,text})
+      track('share',{method:'native',item_id:current?.id||'home'})
+      return
+    }
+  }catch(e){ if(e.name==='AbortError')return }
+  try{
+    await navigator.clipboard.writeText(url)
+    notify('共有リンクをコピーしました')
+    track('share',{method:'copy',item_id:current?.id||'home'})
+  }catch{
+    show('リンクをコピー',`<input aria-label="共有リンク" readonly value="${url}">`)
+    $('#panel input').select()
+  }
 }
 
-function renderFeatured() {
-  const featured = games.filter(game => game.featured).slice(0, 3);
-  featured.forEach((game, index) => {
-    const fragment = featuredTemplate.content.cloneNode(true);
-    const link = fragment.querySelector(".featured-link");
-    const visual = fragment.querySelector(".featured-visual");
-    const image = fragment.querySelector(".featured-image");
-
-    link.href = game.url;
-    link.setAttribute("aria-label", `${game.title} を遊ぶ`);
-    link.addEventListener("click", () => trackGameOpen(game, "featured"));
-
-    fragment.querySelector(".featured-index").textContent = `0${index + 1}`;
-    fragment.querySelector(".featured-meta").textContent = `${game.year} / ${game.category}`;
-    fragment.querySelector(".featured-title").textContent = game.title;
-    bindImage(image, visual, game, ".featured-fallback");
-    featuredGrid.appendChild(fragment);
-  });
+// 作品からの「戻る」と、各タイトル内のポータルリンクの両方に対応。
+function fromGame(){
+  const from=find(new URLSearchParams(location.search).get('from'))
+  const ref=games.find(g=>document.referrer.startsWith(g.url))
+  return from||ref
 }
-
-function renderFilters() {
-  filterItems.forEach(([value, label]) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "filter-button";
-    button.textContent = label;
-    button.dataset.filter = value;
-    button.classList.toggle("is-active", value === activeFilter);
-    button.addEventListener("click", () => {
-      activeFilter = value;
-      filtersEl.querySelectorAll(".filter-button").forEach(btn => {
-        btn.classList.toggle("is-active", btn.dataset.filter === activeFilter);
-      });
-      renderGames();
-    });
-    filtersEl.appendChild(button);
-  });
+function recommend(){
+  if(!$('#return'))return
+  const from=fromGame()
+  const g=from||find(read('last'))
+  if(!g)return
+  $('#return').hidden=false
+  $('#return').innerHTML=`<h2>『${g.title}』の次におすすめ</h2>`+g.next.map(id=>result(find(id),'return')).join('')
+  if(from)track('game_return',gameEvent(from))
 }
-
-function renderGames() {
-  gamesGrid.innerHTML = "";
-  const visible = activeFilter === "all"
-    ? games
-    : games.filter(game => game.filter === activeFilter);
-
-  gameCount.textContent = `(${visible.length})`;
-  emptyMessage.hidden = visible.length !== 0;
-
-  visible.forEach((game) => {
-    const fragment = gameTemplate.content.cloneNode(true);
-    const link = fragment.querySelector(".game-link");
-    const visual = fragment.querySelector(".game-visual");
-    const image = fragment.querySelector(".game-image");
-    const archiveBadge = fragment.querySelector(".archive-badge");
-
-    link.href = game.url;
-    link.setAttribute("aria-label", `${game.title} を遊ぶ`);
-    link.addEventListener("click", () => trackGameOpen(game, "collection"));
-
-    fragment.querySelector(".game-meta").textContent = `${game.year} / ${game.category}`;
-    fragment.querySelector(".game-title").textContent = game.title;
-    fragment.querySelector(".game-description").textContent = game.description;
-    archiveBadge.hidden = !game.archive;
-
-    bindImage(image, visual, game, ".game-fallback");
-    gamesGrid.appendChild(fragment);
-  });
+function openGame(a){
+  const g=find(a.dataset.play)
+  const previous=fromGame()?.id||read('last')
+  track('game_open',{...gameEvent(g),game_source:a.dataset.source,previous_game:previous||'none',link_url:a.href,transport_type:'beacon'})
+  write('last',g.id)
+  if(dialog.open) dialog.close()
 }
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a')
+  if(!e.composedPath().includes($('.menu')) && $('#nav').classList.contains('open'))menu(false)
+  if(!el)return
+  const d=el.dataset
+  if(d.panel){
+    track('portal_tool',{tool:d.panel})
+    ;({search,saved:favorites,random:randomPick})[d.panel]()
+  }
+  if(d.dismiss!==undefined)dialog.close()
+  if(d.play)openGame(el)
+  if(d.save)toggleSaved(find(d.save))
+  if(d.video)preview(find(d.video))
+  if(d.share!==undefined)share()
+  if(d.shot!==undefined){
+    const img=el.querySelector('img')
+    show(img.alt,`<img src="${img.src}" alt="${img.alt}">`,true)
+  }
+  if(d.detail){
+    const g=games.find(g=>g.page===el.pathname)
+    track('select_game',{...gameEvent(g),game_source:d.detail,previous_game:current?.id||read('last')||'none'})
+    if(dialog.open)dialog.close()
+  }
+})
+window.addEventListener('pageshow',e=>{
+  if(e.persisted) saved=new Set(read('saved',[]))
+  refreshSaved()
+  recommend()
+})
+window.addEventListener('storage',e=>{
+  if(e.key===prefix+'saved'){saved=new Set(read('saved',[]));refreshSaved()}
+})
+all('details').forEach(item=>{
+  if('#'+item.id===location.hash)item.open=true
+  item.ontoggle=()=>{
+    if(item.open)track('news_open',{news_id:item.id,news_title:item.querySelector('summary span').lastChild.textContent,news_date:item.querySelector('time').dateTime})
+  }
+})
 
-surpriseMe.addEventListener("click", () => {
-  const game = games[Math.floor(Math.random() * games.length)];
-  trackGameOpen(game, "surprise_me");
-  window.open(game.url, "_blank", "noopener");
-});
-
-renderFeatured();
-renderFilters();
-renderGames();
+function setupHero(){
+  const slides=all('.slide')
+  const buttons=all('[data-slide]')
+  let index=0
+  function select(n){
+    index=(n+slides.length)%slides.length
+    const active=slides[index]
+    for(const img of active.querySelectorAll('[data-srcset],[data-src]')){
+      if(img.dataset.srcset) img.srcset=img.dataset.srcset
+      else img.src=img.dataset.src
+      delete img.dataset.srcset
+      delete img.dataset.src
+    }
+    active.classList.add('changed')
+    slides.forEach((slide,k)=>{
+      slide.hidden=index!==k
+      buttons[k].setAttribute('aria-pressed',index===k)
+    })
+    track('feature_change',gameEvent(find(active.querySelector('[data-play]').dataset.play)))
+  }
+  buttons.forEach((b,k)=>b.onclick=()=>select(k))
+  all('[data-step]').forEach(b=>b.onclick=()=>select(index+Number(b.dataset.step)))
+  $('.controls').onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return
+    select(index+(e.key==='ArrowRight'?1:-1))
+    buttons[index].focus()
+  }
+  let start
+  $('.hero').addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true})
+  $('.hero').addEventListener('touchend',e=>{
+    if(!start)return
+    const dx=e.changedTouches[0].clientX-start.clientX
+    const dy=e.changedTouches[0].clientY-start.clientY
+    if(Math.abs(dx)>Math.max(54,Math.abs(dy)*1.5))select(index+(dx>0?-1:1))
+    start=null
+  },{passive:true})
+}
+function setupShelf(){
+  const cards=all('#games .card')
+  const more=$('#more')
+  const filters=all('[data-filter]')
+  function filter(tag,expand=false){
+    let hits=0
+    for(const card of cards){
+      const show=tag==='すべて'||find(card.dataset.game).tags.includes(tag)
+      if(show)hits++
+      card.hidden=!show||(!expand&&tag==='すべて'&&hits>8)
+    }
+    more.hidden=expand||tag!=='すべて'||hits<=8
+    $('#count').textContent=hits+'作品'
+    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===tag))
+    history.replaceState({...history.state,tag,expand},'')
+  }
+  filters.forEach(btn=>btn.onclick=()=>{
+    filter(btn.dataset.filter)
+    track('game_filter',{filter:btn.dataset.filter})
+  })
+  more.onclick=()=>{
+    filter('すべて',true)
+    cards[8].querySelector('a').focus({preventScroll:true})
+    cards[8].scrollIntoView({block:'nearest'})
+    track('collection_expand')
+  }
+  filter(filters.some(b=>b.dataset.filter===history.state?.tag)?history.state.tag:'すべて',history.state?.expand)
+  $('#library').classList.add('ready')
+}
+async function daily(){
+  const date=today()
+  const target=$('#daily a')
+  $('#daily time').textContent=date.replaceAll('-','.')
+  let entry
+  try{
+    const {start,puzzles}=await (await fetch('/assets/daily.json')).json()
+    entry=puzzles[(Date.parse(date)-Date.parse(start))/86400000]
+  }catch{return}
+  const shelf=$('.shelf')
+  if(entry){
+    const [limit,codes]=entry
+    target.href=find('tsume').url+'daily/'+date+'/'
+    target.innerHTML=limit+'手でそろえる '+svg('right')
+    shelf.innerHTML=codes.match(/.../g).map(n=>`<b style="height:${88+Number(n)%13}%">${n}</b>`).join('')
+  }else{
+    shelf.hidden=true
+    target.href=find('tsume').url
+    target.innerHTML='問題集で遊ぶ '+svg('right')
+    $('#daily h2 span').textContent='問題集'
+    $('#daily .label').textContent='PUZZLE CHALLENGE'
+    $('nav a[href="/#daily"]').textContent='パズルに挑戦'
+  }
+}
+if($('.hero')){
+  setupHero()
+  setupShelf()
+  daily()
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)daily()})
+  const midnight=()=>setTimeout(()=>{daily();midnight()},86400000-(Date.now()+32400000)%86400000+500)
+  midnight()
+}

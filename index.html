@@ -1,186 +1,210 @@
 <!doctype html>
-<html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="YAWATOSHO GAMES — Library games & playful experiments. やわらか図書館学でつくっている、図書館を題材にしたゲームや遊び。">
-  <meta name="theme-color" content="#f4f2ec">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="ja_JP">
-  <meta property="og:site_name" content="YAWATOSHO GAMES">
-  <meta property="og:title" content="YAWATOSHO GAMES">
-  <meta property="og:description" content="Library games & playful experiments.">
-  <meta property="og:url" content="https://yawatosho.github.io/">
-  <meta property="og:image" content="https://yawatosho.github.io/assets/ogp.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="YAWATOSHO GAMES">
-  <meta name="twitter:description" content="Library games & playful experiments.">
-  <meta name="twitter:image" content="https://yawatosho.github.io/assets/ogp.png">
-  <title>YAWATOSHO GAMES — Library games & playful experiments</title>
-
-  <!-- Favicon -->
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#f4f2ec">
-
+<html lang="ja"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YAWATOSHO GAMES｜図書館で遊ぶ無料ブラウザゲーム</title>
+<meta name="description" content="本ならべパズル、クイズ対戦、司書タイプ診断、図書館経営まで。スマホやPCで遊べる、やわらか図書館学のゲームポータル。ツメハイカの今日の一問も毎日更新。">
 <link rel="canonical" href="https://yawatosho.github.io/">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-J6NS8CCNWN"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-J6NS8CCNWN');
-  </script>
-</head>
-<body>
-  <a class="skip-link" href="#games">ゲーム一覧へ</a>
-
-  <header class="site-header">
-    <a class="wordmark" href="#top" aria-label="YAWATOSHO GAMES トップへ">
-      <span>YAWATOSHO</span><strong>GAMES</strong>
-    </a>
-    <nav class="site-nav" aria-label="メインナビゲーション">
-      <a href="#games">Games</a>
-      <a href="#news">News</a>
-      <a href="#about">About</a>
-      <a href="https://yawatosho.hateblo.jp/" target="_blank" rel="noopener">Blog ↗</a>
-    </nav>
-  </header>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-kicker">PLAYING WITH LIBRARIES</div>
-      <h1 id="hero-title"><span>YAWATOSHO</span><strong>GAMES</strong></h1>
-      <p class="hero-subtitle">Library games &amp; playful experiments</p>
-      <div class="hero-bottom">
-        <p class="hero-description">図書館を題材にしたゲームや、ちょっとした遊びをつくっています。</p>
-        <button class="text-button" id="surpriseMe" type="button">Surprise me <span aria-hidden="true">↗</span></button>
-      </div>
-    </section>
-
-    <section class="featured-section" aria-labelledby="featured-title">
-      <div class="section-heading">
-        <p class="eyebrow">Featured</p>
-        <h2 id="featured-title">New releases</h2>
-      </div>
-      <div class="featured-grid" id="featuredGrid"></div>
-    </section>
-
-    <section class="news-section" id="news" aria-labelledby="news-title">
-      <div class="section-heading news-heading">
-        <div>
-          <p class="eyebrow">Updates</p>
-          <h2 id="news-title">News</h2>
-        </div>
-        <a class="news-archive-link" id="newsArchiveLink" href="./news.html" hidden>
-          View all news <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div class="news-grid" id="newsList" data-limit="3"></div>
-    </section>
-
-    <section class="games-section" id="games" aria-labelledby="games-title">
-      <div class="section-heading games-heading">
-        <div>
-          <p class="eyebrow">Collection</p>
-          <h2 id="games-title">All games <span id="gameCount"></span></h2>
-        </div>
-        <div class="filters" id="filters" aria-label="ゲームを絞り込む"></div>
-      </div>
-
-      <div class="games-grid" id="gamesGrid"></div>
-      <p class="empty-message" id="emptyMessage" hidden>このカテゴリーのゲームはまだありません。</p>
-    </section>
-
-    <section class="about-section" id="about" aria-labelledby="about-title">
-      <p class="eyebrow">About</p>
-      <div class="about-layout">
-        <h2 id="about-title">Play the library.</h2>
-        <div class="about-copy">
-          <p>分類、配架、レファレンス、図書館運営。図書館にある仕事や仕組みを、ゲームとして少し違う角度から眺めています。</p>
-          <p>YAWATOSHO GAMES は、ブログ「やわらか図書館学」のゲームプロジェクトです。</p>
-          <a class="inline-link" href="https://yawatosho.hateblo.jp/" target="_blank" rel="noopener">やわらか図書館学を見る <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-brand">YAWATOSHO GAMES</div>
-    <div class="footer-meta">Library games &amp; playful experiments</div>
-    <div class="footer-project">A project of <a href="https://yawatosho.hateblo.jp/" target="_blank" rel="noopener">やわらか図書館学</a></div>
-  </footer>
-
-  <template id="featuredTemplate">
-    <article class="featured-card">
-      <a class="featured-link" href="#" target="_blank" rel="noopener">
-        <div class="featured-visual">
-          <img class="featured-image" alt="" loading="eager">
-          <div class="featured-fallback" aria-hidden="true"></div>
-          <span class="featured-index"></span>
-          <span class="new-badge">NEW</span>
-        </div>
-        <div class="featured-info">
-          <div>
-            <p class="featured-meta"></p>
-            <h3 class="featured-title"></h3>
-          </div>
-          <span class="play-arrow" aria-hidden="true">↗</span>
-        </div>
-      </a>
-    </article>
-  </template>
-
-  <template id="gameTemplate">
-    <article class="game-card">
-      <a class="game-link" href="#" target="_blank" rel="noopener">
-        <div class="game-visual">
-          <img class="game-image" alt="" loading="lazy">
-          <div class="game-fallback" aria-hidden="true"></div>
-          <span class="archive-badge" hidden>ARCHIVE</span>
-        </div>
-        <div class="game-info">
-          <p class="game-meta"></p>
-          <h3 class="game-title"></h3>
-          <p class="game-description"></p>
-          <div class="game-action"><span>Play game</span><span aria-hidden="true">↗</span></div>
-        </div>
-      </a>
-    </article>
-  </template>
-
-  <dialog class="news-modal" id="newsModal" aria-labelledby="newsModalTitle">
-    <div class="news-modal-shell">
-      <button class="news-modal-close" type="button" aria-label="お知らせの詳細を閉じる">
-        Close <span aria-hidden="true">×</span>
-      </button>
-      <div class="news-modal-layout">
-        <div class="news-modal-visual">
-          <img class="news-modal-image" alt="">
-        </div>
-        <div class="news-modal-content">
-          <p class="eyebrow">News</p>
-          <time class="news-modal-date"></time>
-          <h2 class="news-modal-title" id="newsModalTitle"></h2>
-          <p class="news-modal-detail"></p>
-          <a class="news-modal-game-link" href="#" target="_blank" rel="noopener" hidden>
-            <span>Play game</span><span aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </dialog>
-
-  <script src="./news-data.js" defer></script>
-  <script src="./news.js" defer></script>
-  <script src="./script.js" defer></script>
-</body>
-</html>
+<meta name="theme-color" content="#111113">
+<meta property="og:site_name" content="YAWATOSHO GAMES">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="YAWATOSHO GAMES｜図書館で遊ぶ無料ブラウザゲーム">
+<meta property="og:description" content="本ならべパズル、クイズ対戦、司書タイプ診断、図書館経営まで。スマホやPCで遊べる、やわらか図書館学のゲームポータル。ツメハイカの今日の一問も毎日更新。">
+<meta property="og:url" content="https://yawatosho.github.io/">
+<meta property="og:image" content="https://yawatosho.github.io/assets/portal.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="YAWATOSHO GAMES｜図書館で遊ぶ無料ブラウザゲーム">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=0588b0a07b51">
+<noscript><style>.tools,.save,.filters,.controls,.hero button,.poster button,.actions button,button[data-share]{display:none!important}.slide .actions{justify-content:start}.shelf{display:none}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","url":"https://yawatosho.github.io/","@type":"CollectionPage","name":"YAWATOSHO GAMES","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"BibLib（びぶりぶ）","url":"https://yawatosho.github.io/games/biblib/"},{"@type":"ListItem","position":2,"name":"NDC KARUTA HEROES","url":"https://yawatosho.github.io/games/karuta-heroes/"},{"@type":"ListItem","position":3,"name":"LIBRARY RUSH","url":"https://yawatosho.github.io/games/tower/"},{"@type":"ListItem","position":4,"name":"あなたはどの図書館員タイプ？","url":"https://yawatosho.github.io/games/librarian-type/"},{"@type":"ListItem","position":5,"name":"NDC STREET SESSION","url":"https://yawatosho.github.io/games/ndc/"},{"@type":"ListItem","position":6,"name":"ツメハイカ","url":"https://yawatosho.github.io/games/tsume/"},{"@type":"ListItem","position":7,"name":"THE REFERENCE INTERVIEW GAME｜ほんとの質問","url":"https://yawatosho.github.io/games/reference/"},{"@type":"ListItem","position":8,"name":"ひよっこ司書の本棚レスキューミッション","url":"https://yawatosho.github.io/games/lily/"},{"@type":"ListItem","position":9,"name":"University Library Maker","url":"https://yawatosho.github.io/games/library-management-sim/"},{"@type":"ListItem","position":10,"name":"スーパー日本十進分類カルタ","url":"https://yawatosho.github.io/games/karuta2/"},{"@type":"ListItem","position":11,"name":"司書さんと覚える日本十進分類","url":"https://yawatosho.github.io/games/study/"},{"@type":"ListItem","position":12,"name":"The Order of Books","url":"https://yawatosho.github.io/games/order/"},{"@type":"ListItem","position":13,"name":"まいご本を救え！ひよっこ司書の本棚レスキューミッション","url":"https://yawatosho.github.io/games/missorder/"},{"@type":"ListItem","position":14,"name":"100マスNDC","url":"https://yawatosho.github.io/games/100masu/"},{"@type":"ListItem","position":15,"name":"日本十進分類カルタ","url":"https://yawatosho.github.io/games/karuta-classic/"},{"@type":"ListItem","position":16,"name":"NDC Academy","url":"https://yawatosho.github.io/games/ndc-academy/"},{"@type":"ListItem","position":17,"name":"NDC Academy for Training","url":"https://yawatosho.github.io/games/ndc-training/"},{"@type":"ListItem","position":18,"name":"Stewardship Wheel","url":"https://yawatosho.github.io/games/stewardship-wheel/"}]}}</script>
+<script defer src="/script.js?v=6cadc758c1da"></script>
+</head><body data-id="">
+<a class="skip" href="#main">本文へ</a><svg aria-hidden="true" style="display:none"><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-3 2.6-1.5l13 8q2.3 1.5 0 3l-13 8Q5 23 5 20Z"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21S2 15 2 8.8C2 3 9 1 12 6c3-5 10-3 10 2.8C22 15 12 21 12 21Z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/></symbol><symbol id="i-dice" viewBox="0 0 24 24"><g transform="rotate(-14 12 12)"><rect width="18" height="18" x="3" y="3" rx="4"/><path stroke-width="3" d="M8 8h.01M16 16h.01M12 12h.01M16 8h.01M8 16h.01"/></g></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="M4 12h16M11 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3M9 14l6 3"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M11 1H22L13 10H20L3 24l6-11H2Z"/></symbol><symbol id="i-pad" viewBox="0 0 24 24"><path d="M8 6h8c3 0 4 2 5 6l1 5c0 3-3 4-5 2l-3-3h-4l-3 3c-2 2-5 1-5-2l1-5c1-4 2-6 5-6Z"/><path d="M6 11h4M8 9v4M15 12h.1M18 10h.1"/></symbol></svg><header><div class="wrap top"><a class="brand" href="/" aria-label="Yawatosho Games ホーム"><img src="/assets/mark.svg" width="44" height="36" alt=""><span>YAWATOSHO <b>GAMES</b></span></a>
+<nav id="nav" aria-label="メイン"><a href="/#games">ゲーム一覧</a><a href="/#daily">今日の一問</a><a href="/#news">お知らせ</a><a href="/#about">このサイトについて</a></nav>
+<div class="tools">
+<button data-panel="search" aria-label="ゲームを検索"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+<button data-panel="saved" aria-label="お気に入り"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<button class="shuffle" data-panel="random"><svg class="icon" aria-hidden="true"><use href="#i-dice"/></svg><span>おまかせ</span></button>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="メニュー"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</div></div></header>
+<main id="main"><h1 class="sr">YAWATOSHO GAMES｜図書館で遊ぶ無料ブラウザゲーム</h1>
+<section class="hero" aria-label="注目のゲーム" aria-roledescription="カルーセル">
+<div aria-live="polite"><article class="slide ndc" >
+<picture><source media="(max-width: 700px)" srcset="/assets/feature/ndc-sm.webp"><img class="scene" src="/assets/feature/ndc.webp" fetchpriority="high" alt=""></picture>
+<div class="wrap"><div class="hero-content">
+<div class="kicker"><span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>PICK UP</span>アーケードクイズ</div>
+<h2><a href="/games/ndc/" data-detail="featured" aria-label="NDC STREET SESSIONのゲーム紹介"><img class="logo" src="/assets/feature/ndc-logo.webp" alt="NDC STREET SESSION"></a></h2>
+<p>ビートに乗って、コンボをつなげ！</p>
+<div class="actions"><a class="btn play" data-play="ndc" data-source="featured" href="https://yawatosho.github.io/ndc_street_session/" aria-label="NDC STREET SESSIONを今すぐ遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>今すぐ遊ぶ</a><button class="btn video" data-video="ndc"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>トレーラー</button></div>
+</div></div></article>
+<article class="slide biblib" hidden>
+<picture><source media="(max-width: 700px)" data-srcset="/assets/feature/biblib-sm.webp"><img class="scene" data-src="/assets/feature/biblib.webp"  alt=""></picture>
+<div class="wrap"><div class="hero-content">
+<div class="kicker"><span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>PICK UP</span>本ならべパズル</div>
+<h2><a href="/games/biblib/" data-detail="featured" aria-label="BibLib（びぶりぶ）のゲーム紹介"><img class="logo" data-src="/assets/feature/biblib-logo.webp" alt="BibLib（びぶりぶ）"></a></h2>
+<p>本を抜いて、はさんで、魔法の連鎖！</p>
+<div class="actions"><a class="btn play" data-play="biblib" data-source="featured" href="https://yawatosho.github.io/biblib/" aria-label="BibLib（びぶりぶ）を今すぐ遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>今すぐ遊ぶ</a><button class="btn video" data-video="biblib"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>トレーラー</button></div>
+</div></div></article>
+<article class="slide tower" hidden>
+<picture><source media="(max-width: 700px)" data-srcset="/assets/feature/tower-sm.webp"><img class="scene" data-src="/assets/feature/tower.webp"  alt=""></picture>
+<div class="wrap"><div class="hero-content">
+<div class="kicker"><span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>PICK UP</span>戦略シミュレーション</div>
+<h2><a href="/games/tower/" data-detail="featured" aria-label="LIBRARY RUSHのゲーム紹介"><img class="logo" data-src="/assets/feature/tower-logo.webp" alt="LIBRARY RUSH"></a></h2>
+<p>行列が止まらない。次は誰を助ける？</p>
+<div class="actions"><a class="btn play" data-play="tower" data-source="featured" href="https://yawatosho.github.io/tower/" aria-label="LIBRARY RUSHを今すぐ遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>今すぐ遊ぶ</a><a class="btn video" href="/games/tower/">ゲーム紹介 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></div></article>
+<article class="slide librarian-type" hidden>
+<picture><source media="(max-width: 700px)" data-srcset="/assets/feature/librarian-type-sm.webp"><img class="scene" data-src="/assets/feature/librarian-type.webp"  alt=""></picture>
+<div class="wrap"><div class="hero-content">
+<div class="kicker"><span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>PICK UP</span>タイプ診断</div>
+<h2><a href="/games/librarian-type/" data-detail="featured" aria-label="あなたはどの図書館員タイプ？のゲーム紹介"><img class="logo" data-src="/assets/feature/librarian-type-logo.webp" alt="あなたはどの図書館員タイプ？"></a></h2>
+<p>12の質問でわかる、あなたの個性。</p>
+<div class="actions"><a class="btn play" data-play="librarian-type" data-source="featured" href="https://yawatosho.github.io/librarian-type/" aria-label="あなたはどの図書館員タイプ？を今すぐ遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>今すぐ遊ぶ</a><a class="btn video" href="/games/librarian-type/">ゲーム紹介 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></div></article></div>
+<div class="wrap controls"><button class="round" data-step="-1" aria-label="前の特集"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+<div class="steps"><button aria-label="NDC STREET SESSIONを表示" data-slide="0" aria-pressed="true"></button><button aria-label="BibLib（びぶりぶ）を表示" data-slide="1" aria-pressed="false"></button><button aria-label="LIBRARY RUSHを表示" data-slide="2" aria-pressed="false"></button><button aria-label="あなたはどの図書館員タイプ？を表示" data-slide="3" aria-pressed="false"></button></div>
+<button class="round" data-step="1" aria-label="次の特集"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div>
+</section>
+<section id="games" class="wrap block">
+<div id="return" hidden></div>
+<div class="bar"><h2 class="heading"><span aria-hidden="true">GAMES</span>ゲーム一覧</h2>
+<div class="filters" role="group" aria-label="遊び方で絞り込み"><button aria-pressed="true" data-filter="すべて">すべて</button><button aria-pressed="false" data-filter="はじめて">はじめて</button><button aria-pressed="false" data-filter="パズル">パズル</button><button aria-pressed="false" data-filter="対戦">対戦</button><button aria-pressed="false" data-filter="クイズ">クイズ</button><button aria-pressed="false" data-filter="シミュレーション">シミュレーション</button><button aria-pressed="false" data-filter="診断・ほか">診断・ほか</button></div></div>
+<div class="grid" id="library"><article class="card" data-game="biblib">
+<a class="cover" href="/games/biblib/" data-detail="collection" aria-label="BibLib（びぶりぶ）の紹介"><img src="/assets/covers/biblib.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="biblib" aria-label="BibLib（びぶりぶ）のお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>本ならべパズル</small><h3><a href="/games/biblib/" data-detail="collection">BibLib（びぶりぶ）</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/biblib/" data-play="biblib" data-source="collection" aria-label="BibLib（びぶりぶ）を遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>本を抜いて、はさんで、魔法の連鎖！</p></article>
+<article class="card" data-game="karuta-heroes">
+<a class="cover" href="/games/karuta-heroes/" data-detail="collection" aria-label="NDC KARUTA HEROESの紹介"><img src="/assets/covers/karuta-heroes.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="karuta-heroes" aria-label="NDC KARUTA HEROESのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>カルタバトル</small><h3><a href="/games/karuta-heroes/" data-detail="collection">NDC KARUTA HEROES</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/karuta_heroes/" data-play="karuta-heroes" data-source="collection" aria-label="NDC KARUTA HEROESを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>札を奪え。連撃で決めろ。</p></article>
+<article class="card" data-game="tower">
+<a class="cover" href="/games/tower/" data-detail="collection" aria-label="LIBRARY RUSHの紹介"><img src="/assets/covers/tower.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="tower" aria-label="LIBRARY RUSHのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>戦略シミュレーション</small><h3><a href="/games/tower/" data-detail="collection">LIBRARY RUSH</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/tower/" data-play="tower" data-source="collection" aria-label="LIBRARY RUSHを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>行列が止まらない。次は誰を助ける？</p></article>
+<article class="card" data-game="librarian-type">
+<a class="cover" href="/games/librarian-type/" data-detail="collection" aria-label="あなたはどの図書館員タイプ？の紹介"><img src="/assets/covers/librarian-type.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="librarian-type" aria-label="あなたはどの図書館員タイプ？のお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>タイプ診断</small><h3><a href="/games/librarian-type/" data-detail="collection">あなたはどの図書館員タイプ？</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/librarian-type/" data-play="librarian-type" data-source="collection" aria-label="あなたはどの図書館員タイプ？を遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>12の質問でわかる、あなたの個性。</p></article>
+<article class="card" data-game="ndc">
+<a class="cover" href="/games/ndc/" data-detail="collection" aria-label="NDC STREET SESSIONの紹介"><img src="/assets/covers/ndc.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="ndc" aria-label="NDC STREET SESSIONのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>アーケードクイズ</small><h3><a href="/games/ndc/" data-detail="collection">NDC STREET SESSION</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/ndc_street_session/" data-play="ndc" data-source="collection" aria-label="NDC STREET SESSIONを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>ビートに乗って、コンボをつなげ！</p></article>
+<article class="card" data-game="tsume">
+<a class="cover" href="/games/tsume/" data-detail="collection" aria-label="ツメハイカの紹介"><img src="/assets/covers/tsume.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="tsume" aria-label="ツメハイカのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>ロジックパズル</small><h3><a href="/games/tsume/" data-detail="collection">ツメハイカ</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/tsumehaika/" data-play="tsume" data-source="collection" aria-label="ツメハイカを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>この10冊、何手で並べられる？</p></article>
+<article class="card" data-game="reference">
+<a class="cover" href="/games/reference/" data-detail="collection" aria-label="ほんとの質問の紹介"><img src="/assets/covers/reference.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="reference" aria-label="ほんとの質問のお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>会話ミステリー</small><h3><a href="/games/reference/" data-detail="collection">ほんとの質問</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/reference/" data-play="reference" data-source="collection" aria-label="ほんとの質問を遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>その人が、本当に探しているものは？</p></article>
+<article class="card" data-game="lily">
+<a class="cover" href="/games/lily/" data-detail="collection" aria-label="ひよっこ司書の本棚レスキューミッションの紹介"><img src="/assets/covers/lily.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="lily" aria-label="ひよっこ司書の本棚レスキューミッションのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>まちがい探し</small><h3><a href="/games/lily/" data-detail="collection">ひよっこ司書の本棚レスキューミッション</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/lily/" data-play="lily" data-source="collection" aria-label="ひよっこ司書の本棚レスキューミッションを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>棚にまぎれた、まいごの一冊を探せ！</p></article>
+<article class="card" data-game="library-management-sim">
+<a class="cover" href="/games/library-management-sim/" data-detail="collection" aria-label="University Library Makerの紹介"><img src="/assets/covers/library-management-sim.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="library-management-sim" aria-label="University Library Makerのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>経営シミュレーション</small><h3><a href="/games/library-management-sim/" data-detail="collection">University Library Maker</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/library-management-sim/" data-play="library-management-sim" data-source="collection" aria-label="University Library Makerを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>3年後、どんな図書館を残す？</p></article>
+<article class="card" data-game="karuta2">
+<a class="cover" href="/games/karuta2/" data-detail="collection" aria-label="スーパー日本十進分類カルタの紹介"><img src="/assets/covers/karuta2.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="karuta2" aria-label="スーパー日本十進分類カルタのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>早取りカルタ</small><h3><a href="/games/karuta2/" data-detail="collection">スーパー日本十進分類カルタ</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/karuta2/" data-play="karuta2" data-source="collection" aria-label="スーパー日本十進分類カルタを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>3桁を聞いた瞬間、指が動く。</p></article>
+<article class="card" data-game="study">
+<a class="cover" href="/games/study/" data-detail="collection" aria-label="司書さんと覚える日本十進分類の紹介"><img src="/assets/covers/study.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="study" aria-label="司書さんと覚える日本十進分類のお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>クイズ・入門</small><h3><a href="/games/study/" data-detail="collection">司書さんと覚える日本十進分類</a></h3></div>
+<a class="round quick" href="https://yawatosho.github.io/study/" data-play="study" data-source="collection" aria-label="司書さんと覚える日本十進分類を遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>「猫の本」は何番の棚にある？</p></article>
+<article class="card" data-game="order">
+<a class="cover" href="/games/order/" data-detail="collection" aria-label="The Order of Booksの紹介"><img src="/assets/covers/order.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="order" aria-label="The Order of Booksのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>タイムアタック · ブログ版</small><h3><a href="/games/order/" data-detail="collection">The Order of Books</a></h3></div>
+<a class="round quick" href="https://yawatosho.hateblo.jp/order" data-play="order" data-source="collection" aria-label="The Order of Booksを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>乱れた書架に、秩序を取り戻せ。</p></article>
+<article class="card" data-game="missorder">
+<a class="cover" href="/games/missorder/" data-detail="collection" aria-label="まいご本を救え！の紹介"><img src="/assets/covers/missorder.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="missorder" aria-label="まいご本を救え！のお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>まちがい探し · ブログ版</small><h3><a href="/games/missorder/" data-detail="collection">まいご本を救え！</a></h3></div>
+<a class="round quick" href="https://yawatosho.hateblo.jp/missorder" data-play="missorder" data-source="collection" aria-label="まいご本を救え！を遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>一冊だけ、帰る場所が違う。</p></article>
+<article class="card" data-game="100masu">
+<a class="cover" href="/games/100masu/" data-detail="collection" aria-label="100マスNDCの紹介"><img src="/assets/covers/100masu.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="100masu" aria-label="100マスNDCのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>タイムアタック · ブログ版</small><h3><a href="/games/100masu/" data-detail="collection">100マスNDC</a></h3></div>
+<a class="round quick" href="https://yawatosho.hateblo.jp/100masu" data-play="100masu" data-source="collection" aria-label="100マスNDCを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>分類表を、まるごと頭から引き出そう。</p></article>
+<article class="card" data-game="karuta-classic">
+<a class="cover" href="/games/karuta-classic/" data-detail="collection" aria-label="日本十進分類カルタの紹介"><img src="/assets/covers/karuta-classic.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="karuta-classic" aria-label="日本十進分類カルタのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>早取りカルタ · ブログ版</small><h3><a href="/games/karuta-classic/" data-detail="collection">日本十進分類カルタ</a></h3></div>
+<a class="round quick" href="https://yawatosho.hateblo.jp/karuta" data-play="karuta-classic" data-source="collection" aria-label="日本十進分類カルタを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>耳で聞いて、目で探す。初代カルタ。</p></article>
+<article class="card" data-game="ndc-academy">
+<a class="cover" href="/games/ndc-academy/" data-detail="collection" aria-label="NDC Academyの紹介"><img src="/assets/covers/ndc-academy.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="ndc-academy" aria-label="NDC Academyのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>10問クイズ · ブログ版</small><h3><a href="/games/ndc-academy/" data-detail="collection">NDC Academy</a></h3></div>
+<a class="round quick" href="https://yawatosho.hateblo.jp/ndc_academy" data-play="ndc-academy" data-source="collection" aria-label="NDC Academyを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>1問10秒。10問連続で正解できる？</p></article>
+<article class="card" data-game="ndc-training">
+<a class="cover" href="/games/ndc-training/" data-detail="collection" aria-label="NDC Academy for Trainingの紹介"><img src="/assets/covers/ndc-training.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="ndc-training" aria-label="NDC Academy for Trainingのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>反復クイズ · ブログ版</small><h3><a href="/games/ndc-training/" data-detail="collection">NDC Academy for Training</a></h3></div>
+<a class="round quick" href="https://yawatosho.hateblo.jp/ndc_academy_toremo" data-play="ndc-training" data-source="collection" aria-label="NDC Academy for Trainingを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>苦手な数字だけ、集中特訓。</p></article>
+<article class="card" data-game="stewardship-wheel">
+<a class="cover" href="/games/stewardship-wheel/" data-detail="collection" aria-label="Stewardship Wheelの紹介"><img src="/assets/covers/stewardship-wheel.webp" alt="" width="672" height="378" loading="lazy"></a>
+<button class="round save" data-save="stewardship-wheel" aria-label="Stewardship Wheelのお気に入り登録" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></button>
+<div class="info"><div><small>ルーレット · ブログ版</small><h3><a href="/games/stewardship-wheel/" data-detail="collection">Stewardship Wheel</a></h3></div>
+<a class="round quick" href="https://yawatosho.hateblo.jp/oaweek2025" data-play="stewardship-wheel" data-source="collection" aria-label="Stewardship Wheelを遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></a></div>
+<p>知識は、誰のもの？</p></article></div>
+<div class="more"><button class="btn outline" id="more" hidden>すべてのゲームを見る（18）<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button><span class="sr" role="status" id="count"></span></div>
+</section>
+<section id="daily"><div class="wrap daily-inner">
+<div><div class="label"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg> DAILY CHALLENGE <time></time></div>
+<h2>ツメハイカ<span>今日の一問</span></h2>
+<p>10冊の本を小さい順に。動かせるのは1冊か、隣り合う2冊。</p>
+<a class="btn" data-play="tsume" data-source="daily" href="https://yawatosho.github.io/tsumehaika/#/daily">今日の一問に挑戦 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+<div class="shelf" aria-hidden="true"></div></div></section>
+<section id="news" class="wrap block"><div class="bar"><h2 class="heading"><span aria-hidden="true">NEWS</span>お知らせ</h2><a class="textlink" href="/news.html">すべて見る <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><details id="20261212-street-session"><summary><img alt="ストリート衣装の司書さんと探偵さん" width="160" height="90" loading="lazy" src="/assets/covers/ndc.webp"><span><time datetime="2026-12-12">2026.12.12</time>52秒で見る『NDC STREET SESSION』の世界</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+<div class="story"><img alt="ストリート衣装の司書さんと探偵さん" loading="lazy" src="/assets/covers/ndc.webp"><div><p>音楽に合わせて街を駆ける司書さんと探偵さん。9種類の分類クイズに挑むプレイ映像や、連続正解でスコアが伸びる瞬間をトレーラーでお届けします。</p><div class="actions"><button class="btn video" data-video="ndc"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg>トレーラー</button><a class="btn play" data-play="ndc" data-source="news" href="https://yawatosho.github.io/ndc_street_session/" aria-label="NDC STREET SESSIONを今すぐ遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>今すぐ遊ぶ</a></div></div></div></details>
+<details id="20261129-tsumehaika"><summary><img alt="ツメハイカと色とりどりの背表紙" width="160" height="90" loading="lazy" src="/assets/covers/tsume.webp"><span><time datetime="2026-11-29">2026.11.29</time>本棚のパズル『ツメハイカ』を公開しました</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+<div class="story"><img alt="ツメハイカと色とりどりの背表紙" loading="lazy" src="/assets/covers/tsume.webp"><div><p>1冊か、隣り合う2冊を抜いて、好きな場所へ。10冊の本を指定の手数で並べ直すパズルです。全360問の問題集に加えて、毎日違う配置を楽しめる「今日の一問」を用意しました。</p><div class="actions"><a class="btn play" data-play="tsume" data-source="news" href="https://yawatosho.github.io/tsumehaika/" aria-label="ツメハイカを今すぐ遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>今すぐ遊ぶ</a></div></div></div></details>
+<details id="20261128-biblib"><summary><img alt="びぶりぶスマホ対応" width="160" height="90" loading="lazy" src="/assets/media/phone.webp"><span><time datetime="2026-11-28">2026.11.28</time>本ならべパズル「BibLib（びぶりぶ）」をスマホ対応しました</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+<div class="story"><img alt="びぶりぶスマホ対応" loading="lazy" src="/assets/media/phone.webp"><div><p>本並べパズルゲーム「BibLib（びぶりぶ）」をスマホの縦画面プレイに対応させました。ぜひ遊んでみてください。</p><div class="actions"><a class="btn play" data-play="biblib" data-source="news" href="https://yawatosho.github.io/biblib/" aria-label="BibLib（びぶりぶ）を今すぐ遊ぶ"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>今すぐ遊ぶ</a></div></div></div></details></section>
+<section id="about"><div class="wrap block"><h2 class="heading"><span aria-hidden="true">ABOUT</span>このサイトについて</h2>
+<h3>図書館は、遊び場だ。</h3>
+<p><span>本棚をまるごと消すパズル。</span><span>相談者の本心を探るミステリー。</span><br><span>YAWATOSHO GAMES は</span><span>「やわらか図書館学」がつくる、</span><br><span>図書館を舞台にした</span><span>無料のブラウザゲーム集です。</span></p>
+<a class="textlink" href="https://yawatosho.hateblo.jp/" target="_blank" rel="noopener">制作ブログを読む <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
+<button class="textlink" data-share>このサイトをシェア <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+</div></section></main>
+<footer><div class="wrap"><a class="brand" href="/" aria-label="Yawatosho Games ホーム"><img src="/assets/mark.svg" width="44" height="36" alt=""><span>YAWATOSHO <b>GAMES</b></span></a><a href="https://yawatosho.hateblo.jp/" target="_blank" rel="noopener">やわらか図書館学 <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a><small>© YAWATOSHO GAMES</small></div></footer>
+<dialog aria-labelledby="dialog-title"><button class="round close" aria-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button><div id="panel"></div></dialog>
+<div id="toast" role="status"></div>
+<script type="application/json" id="catalog">[{"id":"biblib","title":"BibLib（びぶりぶ）","genre":"本ならべパズル","tags":["パズル","対戦","はじめて"],"url":"https://yawatosho.github.io/biblib/","page":"/games/biblib/","cover":"/assets/covers/biblib","pitch":"本を抜いて、はさんで、魔法の連鎖！","analyticsId":"bilib","next":["tsume","lily"],"video":"30秒"},{"id":"karuta-heroes","title":"NDC KARUTA HEROES","genre":"カルタバトル","tags":["対戦","クイズ"],"url":"https://yawatosho.github.io/karuta_heroes/","page":"/games/karuta-heroes/","cover":"/assets/covers/karuta-heroes","pitch":"札を奪え。連撃で決めろ。","next":["karuta2","ndc"]},{"id":"tower","title":"LIBRARY RUSH","genre":"戦略シミュレーション","tags":["シミュレーション","はじめて"],"url":"https://yawatosho.github.io/tower/","page":"/games/tower/","cover":"/assets/covers/tower","pitch":"行列が止まらない。次は誰を助ける？","next":["library-management-sim","reference"]},{"id":"librarian-type","title":"あなたはどの図書館員タイプ？","genre":"タイプ診断","tags":["診断・ほか","はじめて"],"url":"https://yawatosho.github.io/librarian-type/","page":"/games/librarian-type/","cover":"/assets/covers/librarian-type","pitch":"12の質問でわかる、あなたの個性。","next":["reference","tower"]},{"id":"ndc","title":"NDC STREET SESSION","genre":"アーケードクイズ","tags":["クイズ"],"url":"https://yawatosho.github.io/ndc_street_session/","page":"/games/ndc/","cover":"/assets/covers/ndc","pitch":"ビートに乗って、コンボをつなげ！","next":["study","karuta-heroes"],"video":"52秒"},{"id":"tsume","title":"ツメハイカ","genre":"ロジックパズル","tags":["パズル","はじめて"],"url":"https://yawatosho.github.io/tsumehaika/","page":"/games/tsume/","cover":"/assets/covers/tsume","pitch":"この10冊、何手で並べられる？","next":["biblib","order"]},{"id":"reference","title":"ほんとの質問","full":"THE REFERENCE INTERVIEW GAME｜ほんとの質問","genre":"会話ミステリー","tags":["診断・ほか","はじめて"],"url":"https://yawatosho.github.io/reference/","page":"/games/reference/","cover":"/assets/covers/reference","pitch":"その人が、本当に探しているものは？","next":["librarian-type","library-management-sim"]},{"id":"lily","title":"ひよっこ司書の本棚レスキューミッション","genre":"まちがい探し","tags":["パズル"],"url":"https://yawatosho.github.io/lily/","page":"/games/lily/","cover":"/assets/covers/lily","pitch":"棚にまぎれた、まいごの一冊を探せ！","next":["biblib","missorder"]},{"id":"library-management-sim","title":"University Library Maker","genre":"経営シミュレーション","tags":["シミュレーション"],"url":"https://yawatosho.github.io/library-management-sim/","page":"/games/library-management-sim/","cover":"/assets/covers/library-management-sim","pitch":"3年後、どんな図書館を残す？","next":["tower","reference"]},{"id":"karuta2","title":"スーパー日本十進分類カルタ","genre":"早取りカルタ","tags":["クイズ","対戦"],"url":"https://yawatosho.github.io/karuta2/","page":"/games/karuta2/","cover":"/assets/covers/karuta2","pitch":"3桁を聞いた瞬間、指が動く。","next":["karuta-heroes","ndc"]},{"id":"study","title":"司書さんと覚える日本十進分類","genre":"クイズ・入門","tags":["クイズ","はじめて"],"url":"https://yawatosho.github.io/study/","page":"/games/study/","cover":"/assets/covers/study","pitch":"「猫の本」は何番の棚にある？","next":["ndc","karuta2"]},{"id":"order","title":"The Order of Books","genre":"タイムアタック","tags":["パズル"],"url":"https://yawatosho.hateblo.jp/order","page":"/games/order/","cover":"/assets/covers/order","pitch":"乱れた書架に、秩序を取り戻せ。","next":["tsume","lily"]},{"id":"missorder","title":"まいご本を救え！","full":"まいご本を救え！ひよっこ司書の本棚レスキューミッション","genre":"まちがい探し","tags":["パズル"],"url":"https://yawatosho.hateblo.jp/missorder","page":"/games/missorder/","cover":"/assets/covers/missorder","pitch":"一冊だけ、帰る場所が違う。","next":["lily","order"]},{"id":"100masu","title":"100マスNDC","genre":"タイムアタック","tags":["クイズ"],"url":"https://yawatosho.hateblo.jp/100masu","page":"/games/100masu/","cover":"/assets/covers/100masu","pitch":"分類表を、まるごと頭から引き出そう。","next":["ndc-training","karuta2"]},{"id":"karuta-classic","title":"日本十進分類カルタ","genre":"早取りカルタ","tags":["クイズ","対戦"],"url":"https://yawatosho.hateblo.jp/karuta","page":"/games/karuta-classic/","cover":"/assets/covers/karuta-classic","pitch":"耳で聞いて、目で探す。初代カルタ。","next":["karuta2","karuta-heroes"]},{"id":"ndc-academy","title":"NDC Academy","genre":"10問クイズ","tags":["クイズ"],"url":"https://yawatosho.hateblo.jp/ndc_academy","page":"/games/ndc-academy/","cover":"/assets/covers/ndc-academy","pitch":"1問10秒。10問連続で正解できる？","next":["ndc-training","ndc"]},{"id":"ndc-training","title":"NDC Academy for Training","genre":"反復クイズ","tags":["クイズ"],"url":"https://yawatosho.hateblo.jp/ndc_academy_toremo","page":"/games/ndc-training/","cover":"/assets/covers/ndc-training","pitch":"苦手な数字だけ、集中特訓。","next":["ndc-academy","100masu"]},{"id":"stewardship-wheel","title":"Stewardship Wheel","genre":"ルーレット","tags":["診断・ほか","はじめて"],"url":"https://yawatosho.hateblo.jp/oaweek2025","page":"/games/stewardship-wheel/","cover":"/assets/covers/stewardship-wheel","pitch":"知識は、誰のもの？","next":["library-management-sim","librarian-type"]}]</script>
+</body></html>

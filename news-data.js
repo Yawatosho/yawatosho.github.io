@@ -1,14 +1,32 @@
 // お知らせを追加するときは、この配列の先頭に新しい項目を追加してください。
-// date は YYYY-MM-DD、image は assets/news/ 内の画像パスを指定します。
+// date は YYYY-MM-DD、image はサイトルートからの画像パス。変更後は node scripts/build.mjs を実行。
 window.NEWS_ITEMS = [
-
+  {
+    id: "20261212-street-session",
+    date: "2026-12-12",
+    title: "52秒で見る『NDC STREET SESSION』の世界",
+    detail: "音楽に合わせて街を駆ける司書さんと探偵さん。9種類の分類クイズに挑むプレイ映像や、連続正解でスコアが伸びる瞬間をトレーラーでお届けします。",
+    url: "https://yawatosho.github.io/ndc_street_session/",
+    image: "/assets/covers/ndc.webp",
+    imageAlt: "ストリート衣装の司書さんと探偵さん",
+    trailer: true
+  },
+  {
+    id: "20261129-tsumehaika",
+    date: "2026-11-29",
+    title: "本棚のパズル『ツメハイカ』を公開しました",
+    detail: "1冊か、隣り合う2冊を抜いて、好きな場所へ。10冊の本を指定の手数で並べ直すパズルです。全360問の問題集に加えて、毎日違う配置を楽しめる「今日の一問」を用意しました。",
+    url: "https://yawatosho.github.io/tsumehaika/",
+    image: "/assets/covers/tsume.webp",
+    imageAlt: "ツメハイカと色とりどりの背表紙"
+  },
   {
     id: "20261128-biblib",
     date: "2026-11-28",
     title: "本ならべパズル「BibLib（びぶりぶ）」をスマホ対応しました",
     detail: "本並べパズルゲーム「BibLib（びぶりぶ）」をスマホの縦画面プレイに対応させました。ぜひ遊んでみてください。",
     url: "https://yawatosho.github.io/biblib/",
-    image: "./assets/news/biblib_smartphone.webp",
+    image: "/assets/media/phone.webp",
     imageAlt: "びぶりぶスマホ対応"
   },
   {
@@ -17,7 +35,7 @@ window.NEWS_ITEMS = [
     title: "「スーパー日本十進分類カルタ」をNDCコラボに認定いただきました",
     detail: "「スーパー日本十進分類カルタ」を、日本図書館協会の日本十進分類法100周年記念事業の「NDCコラボ」に認定いただきました！",
     url: "https://yawatosho.github.io/karuta2/",
-    image: "https://cdn-ak.f.st-hatena.com/images/fotolife/K/Katharine_15/20261125/20261125203048.png",
+    image: "/assets/media/collab.webp",
     imageAlt: "日本十進分類法100周年事業"
   },
 
@@ -27,7 +45,7 @@ window.NEWS_ITEMS = [
     title: "本ならべパズル「BibLib（びぶりぶ）」をリリースしました",
     detail: "本ならべパズルゲーム「BibLib（びぶりぶ）」をリリースしました！図書館を舞台に、0から9までの数字が書かれた本を順番に並べて消していくパズルゲームです。ゲームには、ストーリー、エンドレス、タイムアタック、対戦の4つのモードを用意しています。ぜひ遊んでみてください。",
     url: "https://yawatosho.github.io/biblib/",
-    image: "https://yawatosho.github.io/biblib/ogp.webp",
+    image: "/assets/covers/biblib.webp",
     imageAlt: "本ならべパズル「BibLib（びぶりぶ）」"
   },
   {
@@ -36,7 +54,7 @@ window.NEWS_ITEMS = [
     title: "「あなたはどの図書館員タイプ？」に相性チェックとシールボードを作りました",
     detail: "「あなたはどの図書館員タイプ？」に相性チェックとシールボードを作りました。診断結果画面にあなたの図書館員タイプと相性のいい図書館員タイプが表示されます。また、任意のタイプ同士の相性をチェックすることも可能です。また、シールボードでは自分のタイプとその診断結果の納得度をシールで示すことができます。他の人のシールも見ることができます。ぜひ遊んでみてください。",
     url: "https://yawatosho.github.io/librarian-type/",
-    image: "./assets/news/pair.webp",
+    image: "/assets/media/pair.webp",
     imageAlt: "「あなたはどの図書館員タイプ？」相性チェックリリース"
   },
   {
@@ -54,7 +72,7 @@ window.NEWS_ITEMS = [
     title: "「司書さんと覚える日本十進分類」に、NDC講座を追加しました",
     detail: "「司書さんと覚える日本十進分類」に、NDC講座を追加しました！「NDCってなに？」というところから、司書さんと一緒に少しずつ日本十進分類を覚えていけます。クイズの前のおさらいにも、NDCを勉強してみたい方にもぜひ。",
     url: "https://yawatosho.github.io/study/",
-    image: "./assets/news/study-guide.webp",
+    image: "/assets/media/guide.webp",
     imageAlt: "NDC講座リリース"
   },
   {
@@ -72,7 +90,7 @@ window.NEWS_ITEMS = [
     title: "「あなたはどの図書館員タイプ？」をリリースしました",
     detail: "図書館員のタイプ診断「あなたはどの図書館員タイプ？」をリリースしました。12の質問に答えると、16種類の「図書館員タイプ」のどれかに分類されます。2〜3分くらいで終わる簡単な診断ゲームですので、よかったら遊んでみてください。",
     url: "https://yawatosho.github.io/librarian-type/",
-    image: "./assets/news/librarian-type_ogp.png",
+    image: "/assets/covers/librarian-type.webp",
     imageAlt: "「あなたはどの図書館員タイプ？」ロゴ"
   },
 {
@@ -81,7 +99,7 @@ window.NEWS_ITEMS = [
     title: "「NDC Karuta Heroes」のアートワークを追加しました",
     detail: "「NDC Karuta Heroes」のストーリークリア時にランダムで解放されるアートワークを5枚追加しました",
     url: "https://yawatosho.github.io/karuta_heroes/",
-    image: "./assets/news/artwork23.webp",
+    image: "/assets/media/art.webp",
     imageAlt: "「NDC Karuta Heroes」アートワーク"
   },
   {
@@ -90,7 +108,7 @@ window.NEWS_ITEMS = [
     title: "「スーパー日本十進分類カルタ」がキーボード操作に対応しました",
     detail: "「スーパー日本十進分類カルタ」がPCでのプレイ時、キーボードで操作できるようになりました。理論上はキーボード操作の方が速いはずですので、ぜひハイスコアに挑戦してください！",
     url: "https://yawatosho.github.io/karuta2/",
-    image: "./assets/news/karuta_20260823.png",
+    image: "/assets/media/karuta.webp",
     imageAlt: "「スーパー日本十進分類カルタ」キーボード操作"
   },
   {
@@ -99,7 +117,7 @@ window.NEWS_ITEMS = [
     title: "「THE REFERENCE INTERVIEW GAME」に後日談とケースEX4,5を追加しました",
     detail: "「THE REFERENCE INTERVIEW GAME｜ほんとの質問」に後日談とケースE4,5を追加しました。後日談は、各ケースを100点にすることでそれぞれ開放され、開放後はいつでも確認できます。ケースEX4,5はいつもとはちょっと違った仕掛けの相談です。",
     url: "https://yawatosho.github.io/reference/",
-    image: "./assets/news/afterstory.png",
+    image: "/assets/media/after.webp",
     imageAlt: "「THE REFERENCE INTERVIEW GAME」後日談"
   },
   {

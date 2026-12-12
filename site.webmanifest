@@ -3,8 +3,8 @@
   "short_name": "YAWATOSHO GAMES",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f2ec",
-  "theme_color": "#f4f2ec",
+  "background_color": "#111113",
+  "theme_color": "#111113",
   "icons": [
     {
       "src": "/favicon-192x192.png",

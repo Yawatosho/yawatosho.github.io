@@ -2,6 +2,15 @@
 // date は YYYY-MM-DD、image はサイトルートからの画像パス。変更後は node scripts/build.mjs を実行。
 window.NEWS_ITEMS = [
   {
+    id: "20261213-library-management-sim",
+    date: "2026-12-13",
+    title: "『University Library Maker』に月末予測と司書さんのボイス全32本を追加しました",
+    detail: "今月は本を買う？ それとも職員の負担を減らす？ 行動を決める前に、月末の予算と職員の疲労・士気がどう変わるかを確認できるようになりました。月次レポートや季節のあいさつでは、司書さんの声も楽しめます。PCとスマホの両方で、操作性も改善しました。",
+    url: "https://yawatosho.github.io/library-management-sim/",
+    image: "/assets/covers/library-management-sim.webp",
+    imageAlt: "大学図書館で案内する司書さんとUniversity Library Makerのロゴ"
+  },
+  {
     id: "20261212-street-session",
     date: "2026-12-12",
     title: "52秒で見る『NDC STREET SESSION』の世界",

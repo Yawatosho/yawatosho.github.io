@@ -151,7 +151,13 @@ ${g.video?`<button data-video="${g.id}">${i('film')} トレーラーを見る（
 <div class="actions">${g.blog
   ? `<a class="btn play" href="${g.url}">${i('play')}ブログで遊ぶ</a>`
   : `${play(g,'detail')}${save(g)}<button class="round" data-share aria-label="このゲームをシェア">${i('share')}</button>`}</div>
-${g.id==='tsume'?`<a href="${g.url}#/daily" data-play="tsume" data-source="daily" class="textlink">${i('cal')} 今日の一問に挑戦</a>`:''}</div>
+${g.id==='karuta2'?`<section aria-labelledby="karuta-offline" style="margin-top:20px;padding-top:14px;border-top:1px solid #ffffff30">
+<h2 id="karuta-offline" style="font-size:15px;margin:0 0 4px">図書館・学校で使う（オフライン版）</h2>
+<p style="font-size:14px;margin:0 0 6px">事前にダウンロードしておけば、当日はインターネットに接続せずに遊べます。</p>
+<div style="display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px">
+<a style="text-decoration:underline;padding-block:5px" href="https://yawatosho.hateblo.jp/entry/2026/10/08/205434">導入手順と利用条件</a>
+<a style="text-decoration:underline;padding-block:5px" href="https://github.com/Yawatosho/ndc_karuta_offline/releases/latest">最新版のダウンロード（GitHub）</a>
+</div></section>`:''}${g.id==='tsume'?`<a href="${g.url}#/daily" data-play="tsume" data-source="daily" class="textlink">${i('cal')} 今日の一問に挑戦</a>`:''}</div>
 </article>
 <div class="tip"><h2>${i('bolt')}遊び方のヒント</h2><p>${g.tip}</p></div>
 ${shots.length?`<div class="shots">${shots.map(([src,alt])=>`<button data-shot aria-label="${alt}を拡大"><img loading="lazy" src="/assets/media/${src}.webp" alt="${alt}"></button>`).join('')}</div>`:''}

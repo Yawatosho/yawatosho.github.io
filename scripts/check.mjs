@@ -10,6 +10,8 @@ const site = text('sitemap.xml')
 const home = text('index.html')
 const catalog = JSON.parse(home.match(/id="catalog">(.+?)<\/script>/)[1])
 const paths = ['/', '/news.html', ...catalog.map(g => g.page)]
+const trailers = catalog.filter(g=>g.youtube)
+assert.equal(new Set(trailers.map(g=>g.youtube)).size, trailers.length)
 const archived = new Map(legacy.map(g=>['/games/'+g.id+'/', g]))
 assert.equal(catalog.length, games.length)
 assert.equal(new Set(catalog.map(g=>g.url)).size, games.length)
@@ -41,6 +43,11 @@ for (const path of [...paths,...archived.keys()]) {
       assert(existsSync(target), file+' '+link)
     }
   }
+  for(const [,id,href] of html.matchAll(/data-video="([^"]+)"[^>]*href="([^"]+)"/g)){
+    const g = trailers.find(g=>g.id===id)
+    assert(g && href==='https://www.youtube.com/watch?v='+g.youtube, file+' '+href)
+  }
+  assert(!/<iframe\b[^>]*youtube/i.test(html), file+' loads YouTube without interaction')
   for(const [,id,href] of html.matchAll(/data-play="([^"]+)"[^>]*href="([^"]+)"/g)){
     const g = catalog.find(g=>g.id===id)
     assert(g && href.split('#')[0]===g.url, file+' '+href)
@@ -53,7 +60,10 @@ for (const g of catalog) {
   assert(home.includes('href="'+g.page+'"') && home.includes('href="'+g.url+'"'), g.id)
   assert(g.next.length>=2 && !g.next.includes(g.id) && new Set(g.next).size===g.next.length)
   assert(site.includes('<loc>'+g.url+'</loc>'))
-  if (g.video) for(const ext of ['mp4','vtt']) assert(existsSync('assets/media/'+g.id+'.'+ext))
+  assert.equal(g.youtube,source.youtube)
+  const page = text('.'+g.page+'index.html')
+  assert.equal(page.includes('data-video="'+g.id+'"'), Boolean(g.youtube),g.page)
+  if (g.youtube) assert.match(g.youtube,/^[A-Za-z0-9_-]{11}$/)
 }
 const daily = JSON.parse(text('assets/daily.json'))
 for (const [moves,books] of daily.puzzles){

@@ -13,7 +13,7 @@ window.NEWS_ITEMS = [
   {
     id: "20261212-street-session",
     date: "2026-12-12",
-    title: "52秒で見る『NDC STREET SESSION』の世界",
+    title: "トレーラーで見る『NDC STREET SESSION』の世界",
     detail: "音楽に合わせて街を駆ける司書さんと探偵さん。9種類の分類クイズに挑むプレイ映像や、連続正解でスコアが伸びる瞬間をトレーラーでお届けします。",
     url: "https://yawatosho.github.io/ndc_street_session/",
     image: "/assets/covers/ndc.webp",

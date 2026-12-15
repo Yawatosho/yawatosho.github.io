@@ -30,13 +30,14 @@ const legacyIds=new Set(legacy.map(g=>g.id))
 if(new Set(profiles.map(g=>g.id)).size!==profiles.length)throw Error('Duplicate game ID')
 for(const g of profiles){
  if(Boolean(g.blog)!==legacyIds.has(g.id))throw Error('Check legacy status: '+g.id)
+ if(g.youtube!==undefined && !/^[A-Za-z0-9_-]{11}$/.test(g.youtube))throw Error('Invalid YouTube ID: '+g.id)
  g.url=g.blog ? 'https://yawatosho.hateblo.jp/'+g.blog : base+'/'+(g.path||g.id)+'/'
  g.page='/games/'+g.id+'/'
  g.cover='/assets/covers/'+g.id
  if(!/^[a-z0-9-]+$/.test(g.id)||g.next.some(id=>!get(id)))throw Error(g.id)
  for(const ext of ['.webp','.jpg'])if(!existsSync('.'+g.cover+ext))throw Error(g.id+ext)
 }
-const catalog=games.map(({id,title,full,genre,tags,url,page,cover,pitch,analyticsId,next,video})=>({id,title,full,genre,tags,url,page,cover,pitch,analyticsId,next,video}))
+const catalog=games.map(({id,title,full,genre,tags,url,page,cover,pitch,analyticsId,next,youtube})=>({id,title,full,genre,tags,url,page,cover,pitch,analyticsId,next,youtube}))
 function page(path,title,desc,content,schema,image='/assets/portal.jpg',id=''){
  const url=base+path
  const html=`<!doctype html>
@@ -74,7 +75,7 @@ ${footer}
  writeFileSync('.'+path+(path.endsWith('/')?'index.html':''),html)
 }
 const play=(g,source)=>`<a class="btn play" data-play="${g.id}" data-source="${source}" href="${g.url}" aria-label="${g.title}を今すぐ遊ぶ">${i('play')}今すぐ遊ぶ</a>`
-const video=g=>`<button class="btn video" data-video="${g.id}">${i('film')}トレーラー</button>`
+const trailerLink=(g,detail=false)=>`<a class="${detail?'trailer-link':'btn video'}" data-video="${g.id}" href="https://www.youtube.com/watch?v=${g.youtube}" target="_blank" rel="noopener noreferrer" aria-label="${esc(g.title)}のトレーラーを見る">${i('film')}${detail?'トレーラーを見る':'トレーラー'}</a>`
 const save=g=>`<button class="round save" data-save="${g.id}" aria-label="${g.title}のお気に入り登録" aria-pressed="false">${i('heart')}</button>`
 function card(g,source='collection'){
  return `<article class="card" data-game="${g.id}">
@@ -94,14 +95,14 @@ function hero(id,k){
 <div class="kicker"><span>${i('bolt')}PICK UP</span>${g.genre}</div>
 <h2><a href="${g.page}" data-detail="featured" aria-label="${g.title}のゲーム紹介"><img class="logo" ${src}="${photo}-logo.webp" alt="${g.title}"></a></h2>
 <p>${g.pitch}</p>
-<div class="actions">${play(g,'featured')}${g.video?video(g):`<a class="btn video" href="${g.page}">ゲーム紹介 ${i('right')}</a>`}</div>
+<div class="actions">${play(g,'featured')}${g.youtube?trailerLink(g):`<a class="btn video" href="${g.page}">ゲーム紹介 ${i('right')}</a>`}</div>
 </div></div></article>`
 }
 const heading=(en,ja)=>`<h2 class="heading"><span aria-hidden="true">${en}</span>${ja}</h2>`
 const updates=items=>items.map(item=>{
  const g=games.find(g=>g.url===item.url)
  return `<details id="${item.id}"><summary><img alt="${item.imageAlt}" width="160" height="90" loading="lazy" src="${item.image}"><span><time datetime="${item.date}">${item.date.replaceAll('-','.')}</time>${item.title}</span>${i('down')}</summary>
-<div class="story"><img alt="${item.imageAlt}" loading="lazy" src="${item.image}"><div><p>${item.detail}</p><div class="actions">${item.trailer&&g?.video?video(g):''}${g?play(g,'news'):item.url?`<a class="btn" href="${item.url}">もっと見る</a>`:''}</div></div></div></details>`
+<div class="story"><img alt="${item.imageAlt}" loading="lazy" src="${item.image}"><div><p>${item.detail}</p><div class="actions">${item.trailer&&g?.youtube?trailerLink(g):''}${g?play(g,'news'):item.url?`<a class="btn" href="${item.url}">もっと見る</a>`:''}</div></div></div></details>`
 }).join('\n')
 const filters=['すべて','はじめて',...new Set(games.flatMap(g=>g.tags).filter(tag=>tag!=='はじめて'))]
 const home=`<h1 class="sr">YAWATOSHO GAMES｜図書館で遊ぶ無料ブラウザゲーム</h1>
@@ -144,7 +145,7 @@ for(const g of profiles){
 ${back}
 <article class="profile">
 <div class="poster"><img src="${g.cover}.webp" alt="${g.title}のキービジュアル" width="672" height="378">
-${g.video?`<button data-video="${g.id}">${i('film')} トレーラーを見る（${g.video}）</button>`:''}</div>
+${g.youtube?trailerLink(g,true):''}</div>
 <div class="bio"><div class="label">${g.genre}${g.blog?' ／ ブログ版（旧作）':''}</div>
 <h1>${g.full||g.title}</h1>
 <p class="pitch">${g.pitch}</p><p>${g.text}</p>

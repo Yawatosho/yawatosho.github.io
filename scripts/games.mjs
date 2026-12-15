@@ -5,7 +5,7 @@ export const games = [
     pitch: '本を抜いて、はさんで、魔法の連鎖！',
     text: '0から9までの本を順番にそろえると、棚ごと消える。消える前に次の棚もそろえて、連続コンボを決めよう。',
     tip: 'まずは数字がひとつだけ離れている棚を探そう。連番はまとめて動かせる。ひよっこ司書リリーの物語のほか、PCなら1台でふたり対戦も楽しめる。',
-    video: '30秒', shots: [['classic','数字を順番にそろえる本棚'],['battle','リリーと探偵さんの対戦画面']],
+    youtube: 'y9BNp9cK1oY', shots: [['classic','数字を順番にそろえる本棚'],['battle','リリーと探偵さんの対戦画面']],
     next: ['tsume','lily']
   },
   {
@@ -13,7 +13,7 @@ export const games = [
     pitch: '札を奪え。連撃で決めろ。',
     text: '図書館の分類番号が読み上げられたら、相手より先に対応する札を取ろう。5人の英雄が火花を散らす、格闘ゲーム仕立てのカルタ対戦。',
     tip: 'まずは好きなキャラクターで物語に挑もう。ストーリーをクリアすると、ギャラリーで見られるアートワークがランダムに1枚解放される。',
-    shots: [['../news/ndc_update','敵と札を取り合う対戦画面'],['../news/artwork04','クリア特典のアートワークの一例']], next: ['karuta2','ndc']
+    youtube: 'RKejlP9Ft7s', shots: [['../news/ndc_update','敵と札を取り合う対戦画面'],['../news/artwork04','クリア特典のアートワークの一例']], next: ['karuta2','ndc']
   },
   {
     id: 'tower', title: 'LIBRARY RUSH', genre: '戦略シミュレーション', tags: ['シミュレーション','はじめて'],
@@ -34,7 +34,7 @@ export const games = [
     pitch: 'ビートに乗って、コンボをつなげ！',
     text: '本のテーマと3桁の数字、どう結びつく？ 司書さんと探偵さんが駆ける街で、9種類のクイズに挑む。連続正解でハイスコアを狙おう。',
     tip: 'スタートは30秒。正解を重ねるほどレベルが上がり、選択肢の違いも細かくなる。初めは百の位に注目。たとえば小説や詩などの文学は900番台だ。',
-    video: '52秒', shots: [['story','ストーリーモードで街を歩く司書さんと探偵さん'],['gear','プレイを助けるギアを選ぶ画面']], next: ['study','karuta-heroes']
+    youtube: '1oNm-XRdHoA', shots: [['story','ストーリーモードで街を歩く司書さんと探偵さん'],['gear','プレイを助けるギアを選ぶ画面']], next: ['study','karuta-heroes']
   },
   {
     id: 'tsume', path: 'tsumehaika', title: 'ツメハイカ', genre: 'ロジックパズル', tags: ['パズル','はじめて'],
@@ -48,7 +48,7 @@ export const games = [
     pitch: 'その人が、本当に探しているものは？',
     text: 'カウンターで始まる小さな謎解き。相談者との会話から手がかりを拾って、言葉の奥に隠れた「ほんとの質問」を見つけよう。',
     tip: 'どんな本かを尋ねる前に、何のために使うのかを聞いてみよう。レファレンス・インタビューで100点を取ると、その相談者の後日談も読める。',
-    shots: [['after','後日談のイラスト']], next: ['librarian-type','library-management-sim']
+    youtube: 'y-apdr55_0k', shots: [['after','後日談のイラスト']], next: ['librarian-type','library-management-sim']
   },
   {
     id: 'lily', title: 'ひよっこ司書の本棚レスキューミッション', genre: 'まちがい探し', tags: ['パズル'],
@@ -60,7 +60,8 @@ export const games = [
     id: 'library-management-sim', title: 'University Library Maker', genre: '経営シミュレーション', tags: ['シミュレーション'],
     pitch: '3年後、どんな図書館を残す？',
     text: 'あなたに任されたのは大学の図書館。限られた予算をどこに使うか、学生や研究者のことを考えて決めていこう。',
-    tip: '最初にひとつ、力を入れたいことを決めてみよう。別の方針でやり直せば、同じ3年間でも違った大学図書館が見えてくる。', next: ['tower','reference']
+    tip: '最初にひとつ、力を入れたいことを決めてみよう。別の方針でやり直せば、同じ3年間でも違った大学図書館が見えてくる。',
+    youtube: 'e9gWDB7oOco', next: ['tower','reference']
   },
   {
     id: 'karuta2', title: 'スーパー日本十進分類カルタ', genre: '早取りカルタ', tags: ['クイズ','対戦'],

@@ -83,14 +83,18 @@ function result(g,source) {
   return `<div class="result"><a href="${g.page}" data-detail="${source}"><img src="${g.cover}.webp" alt=""><span><small>${g.genre}</small>${g.title}</span></a>${quick(g,source)}</div>`
 }
 function preview(g) {
-  const link = current?.id===g.id?'':`<a href="${g.page}" class="btn video" data-detail="trailer">ゲーム紹介</a>`
-  show(g.title+' ／ '+g.video,`<video playsinline controls preload="none" poster="${g.cover}.webp" src="/assets/media/${g.id}.mp4" aria-label="${g.title} トレーラー">
-    <track kind="captions" srclang="ja" label="日本語" src="/assets/media/${g.id}.vtt">
-  </video><div class="actions">${quick(g,'trailer','今すぐ遊ぶ')}${link}</div>`,true)
-  const video=$('video')
-  video.onended=()=>track('trailer_complete',gameEvent(g))
-  video.addEventListener('playing',()=>track('trailer_play',gameEvent(g)),{once:true})
-  video.play().catch(()=>{}) // 自動再生が制限された場合も標準の再生ボタンが利用可能
+  const link=current?.id===g.id?'':`<a href="${g.page}" class="btn video" data-detail="trailer">ゲーム紹介</a>`
+  const watch=`https://www.youtube.com/watch?v=${g.youtube}`
+  show(g.title+' <span class="trailer-label">／ トレーラー</span>',`<iframe class="trailer-player" title="${g.title}のトレーラー"
+    src="https://www.youtube-nocookie.com/embed/${g.youtube}?playsinline=1" referrerpolicy="strict-origin-when-cross-origin"
+    allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+    <div class="actions">${quick(g,'trailer','今すぐ遊ぶ')}${link}</div>
+    <a class="trailer-external" href="${watch}" target="_blank" rel="noopener noreferrer">YouTubeで見る ${svg('up')}</a>`,true)
+  // 他サイト上の再生開始・完了とは区別する。
+  track('trailer_open',gameEvent(g))
+}
+if(typeof dialog.showModal==='function'){
+  all('[data-video]').forEach(link=>link.setAttribute('aria-haspopup','dialog'))
 }
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96))
 function search(){
@@ -188,7 +192,14 @@ document.addEventListener('click',e=>{
   if(d.dismiss!==undefined)dialog.close()
   if(d.play)openGame(el)
   if(d.save)toggleSaved(find(d.save))
-  if(d.video)preview(find(d.video))
+  if(d.video && !e.defaultPrevented && !e.button && !e.ctrlKey && !e.metaKey &&
+     !e.altKey && !e.shiftKey && typeof dialog.showModal==='function'){
+    const g=find(d.video)
+    if(g?.youtube){
+      e.preventDefault()
+      preview(g)
+    }
+  }
   if(d.share!==undefined)share()
   if(d.shot!==undefined){
     const img=el.querySelector('img')

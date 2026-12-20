@@ -2,6 +2,15 @@
 // date は YYYY-MM-DD、image はサイトルートからの画像パス。変更後は node scripts/build.mjs を実行。
 window.NEWS_ITEMS = [
   {
+    id: "20261220-one-shot-open",
+    date: "2026-12-20",
+    title: "新作『司書さんなら一発で開けるよね？』を公開しました",
+    detail: "「全524ページの本から327ページを開いて！」探偵さんからの挑戦に、あなたならどこに指を置きますか？ 本の厚みを見て、開く位置を決めるだけの目測ゲームです。スマホは縦持ちがおすすめ。ぴったり当てたら、結果をXでシェアできます。",
+    url: "https://yawatosho.github.io/one_shot_open/",
+    image: "/assets/covers/one-shot-open.webp",
+    imageAlt: "青い本を挟んで向かい合う探偵さんと司書さん。全524ページの本から327ページを開いて！"
+  },
+  {
     id: "20261213-library-management-sim",
     date: "2026-12-13",
     title: "『University Library Maker』に月末予測と司書さんのボイス全32本を追加しました",

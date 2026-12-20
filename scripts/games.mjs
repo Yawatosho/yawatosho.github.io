@@ -1,6 +1,13 @@
 // 一覧の表示順。url を省略すると GitHub Pages の /{id}/ に移動します。
 export const games = [
   {
+    id: 'one-shot-open', path: 'one_shot_open', title: '司書さんなら一発で開けるよね？', genre: '目測チャレンジ', tags: ['はじめて'],
+    pitch: '全524ページの本。327ページはどのあたり？',
+    text: '探偵さんが指定したページを、本の厚みだけを頼りに狙おう。開く位置を決めたら「ここで開く！」をタップ。司書さんが開いた見開きの左右どちらかに目標のページがあれば、PERFECT！',
+    tip: '上が本の始め、下が終わり。まずは目標が半分より上か下かを考えてみよう。左右の三角マーカーをドラッグすると、位置を少しずつ調整できる。制限時間はないので、じっくり狙ってみよう。',
+    next: ['tsume','librarian-type']
+  },
+  {
     id: 'biblib', analyticsId: 'bilib', title: 'BibLib（びぶりぶ）', genre: '本ならべパズル', tags: ['パズル','対戦','はじめて'],
     pitch: '本を抜いて、はさんで、魔法の連鎖！',
     text: '0から9までの本を順番にそろえると、棚ごと消える。消える前に次の棚もそろえて、連続コンボを決めよう。',
@@ -27,7 +34,7 @@ export const games = [
     pitch: '12の質問でわかる、あなたの個性。',
     text: '直感で選んでいくと、16種類の図書館員のうち、あなたにぴったりのタイプが判明。友達との相性もチェックできる。',
     tip: '診断は2〜3分。図書館の知識は必要なし。結果に納得したらシールボードをのぞいて、ほかの人の反応も見てみよう。',
-    shots: [['../news/call-number_lib','診断結果の一例'],['pair','司書さんと探偵さんの相性チェック']], next: ['reference','tower']
+    shots: [['../news/call-number_lib','診断結果の一例'],['pair','司書さんと探偵さんの相性チェック']], next: ['reference','one-shot-open']
   },
   {
     id: 'ndc', path: 'ndc_street_session', title: 'NDC STREET SESSION', genre: 'アーケードクイズ', tags: ['クイズ'],

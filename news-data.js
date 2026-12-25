@@ -2,6 +2,15 @@
 // date は YYYY-MM-DD、image はサイトルートからの画像パス。変更後は node scripts/build.mjs を実行。
 window.NEWS_ITEMS = [
   {
+    id: "20261223-five-laws-slot",
+    date: "2026-12-23",
+    title: "新作『図書館は成長する有機野菜である』を公開しました",
+    detail: "「図書館は成長する……パン生地である」！？ 回る言葉をタイミングよく止めて、図書館学の五法則を完成させる全5問のスロットゲームです。全問正解を狙うもよし、気になる言葉で止めてみるもよし。できあがったあなただけの五法則は、Xでシェアできます。",
+    url: "https://yawatosho.github.io/five_laws_slot/",
+    image: "/assets/covers/five-laws-slot.webp",
+    imageAlt: "「有機野菜」で止まったスロットの横で、ニンジンを掲げる探偵さんと驚く司書さん"
+  },
+  {
     id: "20261220-one-shot-open",
     date: "2026-12-20",
     title: "新作『司書さんなら一発で開けるよね？』を公開しました",
